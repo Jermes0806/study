@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMFS 5501 — Oral Surgery Practice Exam</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --flag-bg: #fffbeb;
+      --flag-border: #f59e0b;
+      --flag-text: #b45309;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 11px;
+      border-radius: 9px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: #fff;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fef2f2;
+    }
+
+    .btn-flag.active {
+      background: var(--flag-bg);
+      border-color: var(--flag-border);
+      color: var(--flag-text);
+    }
+
+    /* Home Screen */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Settings Bar */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .toggle-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .quick-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Topic Grid */
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 14px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .topic-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .topic-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .topic-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .topic-actions .btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+    }
+
+    /* Quiz View */
+    .quiz-header-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .quiz-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-topic-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quiz-counter {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .quiz-score-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .question-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(.locked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct-text);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--correct-border);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--wrong-border);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-banner.correct {
+      background: var(--correct-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--correct-text);
+    }
+
+    .feedback-banner.wrong {
+      background: var(--wrong-bg);
+      border: 1px solid #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Navigation Footer */
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Navigator Grid */
+    .navigator-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .navigator-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+
+    .q-num-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.12s ease;
+    }
+
+    .q-num-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .q-num-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .q-num-btn.answered-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .q-num-btn.answered-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .q-num-btn.answered-neutral {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .q-num-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--flag-border);
+    }
+
+    /* Summary View */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-score-big {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .review-item.is-wrong {
+      border-left: 4px solid var(--wrong-border);
+    }
+
+    .review-item.is-correct {
+      border-left: 4px solid var(--correct-border);
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 18px 15px; }
+      .question-text { font-size: 1.02rem; }
+      .option-btn { padding: 12px; font-size: 0.92rem; }
+    }
+  </style>
+<script type="text/javascript" nonce="674b3bd9379b4583bae3af33a17" src="//local.adguard.org?ts=1796518964954&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA1YWFiYmFiZGMzZDllYWRmMDAwNjYxZWNmMDliNWRmNzA4ODQ5MjIwMjUyNzA2MTYSCxIHEP2a-KLSExgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="674b3bd9379b4583bae3af33a17" src="//local.adguard.org?ts=1796518964954&amp;name=AdGuard%20Extra&amp;type=user-script"></script></head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">OMFS 5501</div>
+        <div>
+          <h1>Oral & Maxillofacial Surgery Q-Bank</h1>
+          <p>300 Practice Questions · 6 Lecture Exams</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn hidden" id="btn-home" onclick="goHome()">← All Topics</button>
+        <button class="btn btn-danger" onclick="resetAllProgress()">Reset Progress</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home">
+      <section class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Answered</div>
+          <div class="stat-value" id="stat-answered">0 / 300</div>
+          <div class="stat-sub" id="stat-completion">0% completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Accuracy</div>
+          <div class="stat-value" id="stat-accuracy">—</div>
+          <div class="stat-sub" id="stat-correct-count">0 correct answers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Missed Questions</div>
+          <div class="stat-value" id="stat-missed">0</div>
+          <div class="stat-sub">Available for targeted review</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Flagged</div>
+          <div class="stat-value" id="stat-flagged">0</div>
+          <div class="stat-sub">Bookmarked for later</div>
+        </div>
+      </section>
+
+      <section class="control-panel">
+        <div class="toggles">
+          <label class="toggle-item">
+            <input type="checkbox" id="opt-instant" checked onchange="saveSettings()" />
+            Instant Feedback Mode
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="opt-shuffle-q" onchange="saveSettings()" />
+            Shuffle Questions
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="opt-shuffle-opt" onchange="saveSettings()" />
+            Shuffle Choices
+          </label>
+        </div>
+        <div class="quick-modes">
+          <button class="btn btn-primary" onclick="startCustomSession('all')">Practice All (300)</button>
+          <button class="btn" id="btn-review-missed" onclick="startCustomSession('missed')">Review Missed (0)</button>
+          <button class="btn" id="btn-review-flagged" onclick="startCustomSession('flagged')">Review Flagged (0)</button>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span>Select a Topic (50 Questions Each)</span>
+      </div>
+      <section class="topic-grid" id="topic-grid"></section>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-header-bar">
+        <div class="quiz-top-row">
+          <div class="quiz-title-group">
+            <span class="quiz-topic-pill" id="quiz-topic-label">Topic</span>
+            <span class="quiz-counter" id="quiz-counter">Question 1 of 50</span>
+          </div>
+          <div class="quiz-score-pill" id="quiz-live-score">Score: 0 / 0</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="quiz-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-meta-line">
+          <span id="question-source-info">Source: Q#1</span>
+          <button class="btn btn-flag" id="btn-flag" onclick="toggleFlagCurrent()">☆ Flag Question</button>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback-banner hidden" id="feedback-banner"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <div class="nav-group">
+          <button class="btn" id="btn-prev" onclick="prevQuestion()">← Previous</button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next →</button>
+        </div>
+        <div class="nav-group">
+          <button class="btn" onclick="resetCurrentTopic()">Clear Session Answers</button>
+          <button class="btn btn-primary" onclick="finishSession()">Finish & Review Results</button>
+        </div>
+      </div>
+
+      <div class="navigator-box">
+        <div class="navigator-header">
+          <span>Question Navigator</span>
+          <div class="legend">
+            <span><i class="dot" style="background: var(--correct-border)"></i> Correct</span>
+            <span><i class="dot" style="background: var(--wrong-border)"></i> Incorrect</span>
+            <span><i class="dot" style="background: var(--primary)"></i> Answered</span>
+            <span><i class="dot" style="background: var(--flag-border)"></i> Flagged</span>
+          </div>
+        </div>
+        <div class="q-grid" id="q-grid"></div>
+      </div>
+
+      <div class="kbd-hint">
+        Keyboard shortcuts: <strong>1–4</strong> or <strong>A–D</strong> to answer · <strong>← / →</strong> to navigate · <strong>F</strong> to flag
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="view-summary" class="hidden">
+      <div class="summary-card">
+        <div class="quiz-topic-pill" id="summary-title" style="display:inline-block;margin-bottom:8px;">Session Summary</div>
+        <div class="summary-score-big" id="summary-score">0 / 0 (0%)</div>
+        <p id="summary-subtitle" style="color: var(--text-muted); margin-bottom: 16px;"></p>
+        <div class="nav-group">
+          <button class="btn btn-primary" onclick="goHome()">Back to All Topics</button>
+          <button class="btn" id="btn-retry-missed-session" onclick="retryMissedInSession()">Practice Missed From This Set</button>
+          <button class="btn" onclick="returnToQuiz()">Return to Questions</button>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>Detailed Answer Review</span>
+        <div class="nav-group">
+          <button class="btn" id="filter-all" onclick="renderSummaryList('all')">All</button>
+          <button class="btn" id="filter-wrong" onclick="renderSummaryList('wrong')">Missed Only</button>
+        </div>
+      </div>
+      <div id="summary-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const EXAM_DATA = [{"id": "routine", "title": "Principles of Routine Exodontia", "questions": [{"num": 1, "q": "Which principle best describes the fundamental mechanical approach to routine tooth extraction?", "options": ["Apply progressively greater traction until the periodontal ligament ruptures", "Use controlled forces to expand bone and disrupt periodontal attachments before delivery", "Apply rotational forces to all teeth before using traction", "Use maximum force over a short period to minimize operative time"], "answer": 1}, {"num": 2, "q": "Which of the following is considered the most common and widely accepted indication for tooth extraction?", "options": ["Severe periodontal mobility", "Orthodontic crowding", "Dental caries", "Malposition of a tooth"], "answer": 2}, {"num": 3, "q": "A tooth with pulpal necrosis is most appropriately considered for extraction when:", "options": ["The patient has any history of endodontic treatment", "The tooth is painful regardless of whether endodontic treatment is possible", "Endodontic treatment is not feasible or previous treatment has failed and retreatment is not desired", "A periapical radiolucency is present regardless of symptoms"], "answer": 2}, {"num": 4, "q": "Why can chronic periodontal bone loss make extraction reasonable even before severe mobility develops?", "options": ["It increases the likelihood of crown fracture during extraction", "It may jeopardize future implant placement", "It increases the likelihood of ankylosis", "It prevents adequate visualization of the root"], "answer": 1}, {"num": 5, "q": "Which teeth are most commonly extracted for orthodontic purposes when additional arch space is required?", "options": ["Maxillary and mandibular incisors", "Maxillary and mandibular premolars", "Maxillary molars and mandibular premolars", "Maxillary canines and mandibular incisors"], "answer": 1}, {"num": 6, "q": "An impacted tooth is most appropriately considered for removal when it:", "options": ["Is completely covered by bone", "Is asymptomatic and has adequate space for eruption", "Cannot erupt into functional occlusion because of inadequate space, interference, or pathology", "Has a radiolucent follicular space"], "answer": 2}, {"num": 7, "q": "Why may a supernumerary tooth warrant extraction?", "options": ["It is always associated with periodontal disease", "It can interfere with eruption and cause displacement or resorption of adjacent teeth", "It commonly causes ankylosis of adjacent permanent teeth", "It prevents normal alveolar bone expansion"], "answer": 1}, {"num": 8, "q": "A tooth associated with an odontogenic cyst may require removal when:", "options": ["The tooth is vital", "The tooth has a large restoration", "Maintaining the tooth would compromise complete surgical removal of the lesion", "The lesion is asymptomatic"], "answer": 2}, {"num": 9, "q": "Which local condition represents a particularly important contraindication to routine extraction because of the risk of osteonecrosis?", "options": ["Previous endodontic therapy", "History of radiation therapy", "Chronic periodontal disease", "Acute pulpal infection"], "answer": 1}, {"num": 10, "q": "Why should a tooth located within an area of malignancy generally not be extracted?", "options": ["Extraction increases the risk of postoperative trismus", "Extraction can disseminate malignant cells and seed local metastases", "Extraction prevents subsequent radiation therapy", "Extraction causes excessive bone density around the tumor"], "answer": 1}, {"num": 11, "q": "Which statement regarding acute infection associated with pulpal necrosis is most consistent with the chapter?", "options": ["Acute infection is an absolute contraindication to extraction", "Extraction should always be delayed until antibiotics have eliminated the infection", "Extraction is contraindicated whenever local anesthesia is required", "Acute infection is not itself a contraindication, and extraction should occur as soon as access and anesthesia permit"], "answer": 3}, {"num": 12, "q": "Severe pericoronitis associated with an impacted mandibular third molar should generally be managed by:", "options": ["Immediate extraction regardless of severity", "Extraction only after treatment of the acute pericoronitis", "Extraction only after complete eruption", "Avoiding extraction permanently"], "answer": 1}, {"num": 13, "q": "What is the most likely cause of trismus encountered during evaluation for extraction according to the chapter?", "options": ["Infection around the muscles of mastication", "Hypercementosis", "Periodontal ligament widening", "Root resorption"], "answer": 0}, {"num": 14, "q": "Decreased tooth mobility before extraction should prompt evaluation for which of the following?", "options": ["Caries and calculus", "Hypercementosis and ankylosis", "Pulpal necrosis and periapical pathology", "Large restorations and root caries"], "answer": 1}, {"num": 15, "q": "If a clinician suspects that a tooth is ankylosed, the preferred approach is generally:", "options": ["Apply stronger forceps traction", "Increase rotational force", "Plan surgical removal", "Use only a cow-horn forceps"], "answer": 2}, {"num": 16, "q": "Which feature of a tooth generally makes extraction easier?", "options": ["Long, curved root", "Bulbous root caused by hypercementosis", "Short, conical root", "Root with abrupt apical hooks"], "answer": 2}, {"num": 17, "q": "Why does root caries increase extraction difficulty?", "options": ["It increases the density of surrounding bone", "It weakens the root and increases the likelihood of fracture", "It causes ankylosis", "It prevents periodontal ligament disruption"], "answer": 1}, {"num": 18, "q": "Which radiographic finding would generally indicate more difficult extraction?", "options": ["Increased radiolucency of surrounding bone", "Decreased root length", "Increased radiopacity and sclerosis of surrounding bone", "A short conical root"], "answer": 2}, {"num": 19, "q": "Which radiograph generally provides the most accurate and detailed information about the roots and surrounding tissues?", "options": ["Panoramic radiograph", "Periapical radiograph", "Occlusal radiograph", "CBCT in every case"], "answer": 1}, {"num": 20, "q": "Panoramic radiographs are particularly useful compared with periapical radiographs when evaluating:", "options": ["Erupted incisors", "Root caries", "Impacted teeth", "Small periapical lesions"], "answer": 2}, {"num": 21, "q": "Why is it important that the extraction radiograph be available and visible during surgery?", "options": ["Radiographs taken previously have limited value if they are not available during the procedure", "It is necessary to determine local anesthetic dosage", "It allows the operator to identify the patient's dominant hand", "It eliminates the need for clinical examination"], "answer": 0}, {"num": 22, "q": "When evaluating a maxillary molar radiographically, which relationship is particularly important?", "options": ["Relationship of the roots to the mental foramen", "Relationship of the roots to the inferior alveolar canal", "Relationship of the roots to the maxillary sinus floor", "Relationship of the crown to the TMJ"], "answer": 2}, {"num": 23, "q": "When a mandibular molar root appears close to the inferior alveolar canal, which additional imaging modality may be particularly useful?", "options": ["Bitewing radiography", "CBCT", "Cephalometric radiography", "Occlusal radiography"], "answer": 1}, {"num": 24, "q": "Before performing a surgical flap to retrieve a mandibular premolar root, visualization of which structure is particularly important?", "options": ["Maxillary sinus", "Incisive canal", "Mental foramen", "Zygomatic process"], "answer": 2}, {"num": 25, "q": "Which root configuration is most likely to necessitate surgical extraction?", "options": ["Short, conical root with no curvature", "Long, straight root with minimal divergence", "Widely divergent roots with substantial curvature", "Short root with slight taper"], "answer": 2}, {"num": 26, "q": "Which combination generally represents the easiest root morphology for extraction?", "options": ["Long, bulbous, curved root", "Short, conical root", "Long root with an abrupt apical hook", "Widely divergent roots"], "answer": 1}, {"num": 27, "q": "Internal or external root resorption increases extraction difficulty primarily because it:", "options": ["Increases periodontal ligament attachment", "Increases root density", "Weakens the root and predisposes it to fracture", "Increases surrounding cortical bone thickness"], "answer": 2}, {"num": 28, "q": "A tooth that underwent endodontic therapy many years previously may be more difficult to remove because it may:", "options": ["Develop a wider periodontal ligament space", "Become ankylosed and have a brittle root", "Develop a more conical root", "Become associated with less dense bone"], "answer": 1}, {"num": 29, "q": "Which combination represents the three mechanical principles used in tooth extraction?", "options": ["Lever, wedge, wheel and axle", "Pulley, wedge, inclined plane", "Lever, pulley, wheel and axle", "Wedge, screw, pulley"], "answer": 0}, {"num": 30, "q": "The primary mechanical role of elevators is best described as use of the:", "options": ["Wheel-and-axle principle", "Wedge principle exclusively", "Lever principle", "Screw principle"], "answer": 2}, {"num": 31, "q": "A triangular or pennant-shaped elevator such as a Cryer most closely demonstrates which mechanical principle?", "options": ["Lever", "Wedge", "Wheel and axle", "Inclined plane"], "answer": 2}, {"num": 32, "q": "Which of the following is NOT one of the three stated goals of forceps use?", "options": ["Expansion of the bony socket", "Disruption of periodontal ligament attachments", "Removal of the tooth from the socket", "Compression of the cortical plates before luxation"], "answer": 3}, {"num": 33, "q": "What is the primary effect of apical pressure with extraction forceps?", "options": ["It moves the center of rotation coronally", "It expands the socket and displaces the center of rotation apically", "It primarily delivers the tooth from the socket", "It increases movement of the root apex"], "answer": 1}, {"num": 34, "q": "Why does apical seating of the forceps decrease the likelihood of apical root fracture?", "options": ["It decreases movement of the crown", "It moves the center of rotation apically, producing greater crestal expansion and less apical movement", "It eliminates the need for buccal pressure", "It directs all force toward the palatal bone"], "answer": 1}, {"num": 35, "q": "Which force primarily produces expansion of the buccal plate, particularly at the crest of the ridge?", "options": ["Tractional force", "Rotational force", "Buccal force", "Apical force"], "answer": 2}, {"num": 36, "q": "Rotational forces are most appropriate for which type of tooth?", "options": ["Multirooted teeth with curved roots", "Single-rooted teeth with conical, relatively straight roots", "Maxillary first molars", "Teeth with pronounced apical hooks"], "answer": 1}, {"num": 37, "q": "Why should rotational forces generally be minimized when removing a maxillary lateral incisor?", "options": ["The crown is too large to accommodate rotation", "The lateral incisor frequently has an apical curvature", "The palatal bone is too thin", "Rotation prevents PDL disruption"], "answer": 1}, {"num": 38, "q": "Tractional force should generally be:", "options": ["Strong and applied throughout the extraction", "Applied before socket expansion", "Gentle and limited primarily to the final portion of extraction", "Directed apically to fracture the PDL"], "answer": 2}, {"num": 39, "q": "Which situation most strongly favors an open rather than closed extraction technique?", "options": ["A fully erupted tooth with an intact crown and favorable roots", "A tooth that can be removed with controlled force", "A fragile crown with difficult access to the root", "A mobile tooth with extensive periodontal bone loss"], "answer": 2}, {"num": 40, "q": "Which of the following is one of the three fundamental requirements for a good extraction regardless of technique?", "options": ["Maximum tractional force", "Unimpeded pathway for removal of the tooth", "Complete curettage of the socket", "Rotational movement of every tooth"], "answer": 1}, {"num": 41, "q": "A patient presents for extraction of a mandibular molar. The preoperative PA shows a long, bulbous root with an enlarged apical portion and the tooth has very little mobility. Which finding most likely explains the anticipated difficulty?", "options": ["Root resorption", "Hypercementosis", "Periodontal bone loss", "Periapical pathology"], "answer": 1}, {"num": 42, "q": "During extraction of a maxillary first molar, the operator notes that the roots are widely divergent and the sinus floor is immediately adjacent to the roots. Which approach is most appropriate based on the chapter?", "options": ["Increase rotational force to deliver all three roots together", "Apply strong palatal force to disengage the palatal root", "Strongly consider surgical extraction because sinus perforation risk is increased", "Apply maximal traction before luxation"], "answer": 2}, {"num": 43, "q": "A clinician is extracting a mandibular premolar that requires a surgical flap. The radiograph shows a radiolucent area near the root apex. The clinician wants to avoid injuring a nearby structure during flap development. Which structure must be carefully identified?", "options": ["Maxillary sinus", "Mental foramen", "Inferior alveolar canal", "Incisive papilla"], "answer": 1}, {"num": 44, "q": "During forceps adaptation, the operator notices that the beaks are angled rather than parallel to the long axis of the tooth. What is the primary concern?", "options": ["Excessive movement of the adjacent tooth", "Increased likelihood of root fracture", "Failure to expand the buccal plate", "Increased risk of TMJ injury"], "answer": 1}, {"num": 45, "q": "A beginner is extracting a tooth and repeatedly performs rapid, short \"wiggling\" movements with the forceps. Little socket expansion occurs. Which correction is most appropriate?", "options": ["Increase the frequency of the movements", "Apply slow, sustained, deliberate pressure and maintain it for several seconds", "Apply immediate strong traction", "Eliminate apical pressure"], "answer": 1}, {"num": 46, "q": "During extraction of a mandibular posterior tooth, the operator is concerned about excessive stress on the patient's TMJ. Which intervention best addresses this concern?", "options": ["Use a larger bite block to maximize mouth opening", "Avoid supporting the mandible so the patient can stabilize it", "Support the mandible and use an appropriately sized bite block", "Apply greater lingual force to shorten the extraction"], "answer": 2}, {"num": 47, "q": "A maxillary first premolar has been substantially luxated, but one thin root tip fractures during delivery. Based on the chapter's description of this tooth, which root would generally be easier to retrieve?", "options": ["Palatal root, because the palatal bone is thinner", "Labial root, because the overlying bone is thinner", "Palatal root, because it is usually shorter", "Both roots are equally difficult to retrieve"], "answer": 1}, {"num": 48, "q": "A patient has just had a routine extraction. The socket appears clean, with no visible periapical lesion, calculus, amalgam, or tooth fragments. What should be done regarding curettage?", "options": ["Vigorous curettage should be performed to remove residual PDL", "The socket should be curetted until fresh bleeding occurs", "The socket should not be curetted", "The socket should be curetted only along the buccal wall"], "answer": 2}, {"num": 49, "q": "A patient has a tooth extracted because of severe periodontal disease. Following removal, excessive granulation tissue remains around the gingival cuff and persistent bleeding is anticipated. What is the most appropriate management?", "options": ["Leave the granulation tissue intact because it promotes hemostasis", "Remove the excess granulation tissue with a curette, tissue scissors, or hemostat", "Perform vigorous curettage of the entire socket wall", "Compress the granulation tissue deeper into the socket"], "answer": 1}, {"num": 50, "q": "Following a single-tooth extraction, the operator places a folded 2 × 2-inch gauze pad directly over the extraction site. Which instruction best achieves initial hemostasis?", "options": ["Have the patient bite so the gauze is compressed within the space formerly occupied by the crown", "Place the gauze on the occlusal surfaces of the adjacent teeth and have the patient bite firmly", "Use a large 4 × 4-inch gauze pad regardless of the number of teeth removed", "Place the gauze beneath the tongue to apply indirect pressure to the socket"], "answer": 0}]}, {"id": "complex", "title": "Principles of More Complex Exodontia", "questions": [{"num": 1, "q": "Which of the following best describes the defining characteristics of a surgical flap?", "options": ["A section of soft tissue outlined by an incision that is detached from its blood supply and left open to heal", "A section of soft tissue outlined by an incision that retains its own blood supply, provides access to underlying tissues, and can be repositioned and sutured", "A section of soft tissue elevated with the periosteum intact on the bone and repositioned without sutures", "A section of soft tissue that must include attached gingiva and the underlying cortical bone to permit adequate surgical access"], "answer": 1}, {"num": 2, "q": "Why should the base of a surgical flap be broader than its free margin?", "options": ["To minimize the amount of periosteum reflected from the underlying bone", "To permit a shorter incision while maximizing apical access", "To reduce tension on the sutures by increasing the thickness of the free gingival margin", "To preserve adequate blood supply throughout the flap and prevent ischemic necrosis"], "answer": 3}, {"num": 3, "q": "Which statement best explains why a longer, straight incision with adequate flap reflection generally heals more rapidly than a short, torn incision?", "options": ["Soft tissue heals across a clean incision, whereas torn tissue heals more slowly by secondary intention and is more painful", "Longer incisions produce less tissue exposure and therefore reduce the need for suture", "Torn tissue retains a greater blood supply but requires additional time for periosteal regeneration", "Short incisions heal more slowly because they prevent the flap from being repositioned over intact bone"], "answer": 0}, {"num": 4, "q": "When planning an envelope flap for access to the root of a second premolar, without a releasing incision, which extension is recommended?", "options": ["One tooth anterior and one tooth posterior to the target tooth", "Two teeth anterior and two teeth posterior to the target tooth", "Two teeth anterior and one tooth posterior to the target tooth", "One tooth anterior and two teeth posterior to the target tooth"], "answer": 2}, {"num": 5, "q": "Which statement regarding a full-thickness flap (FTF) is correct?", "options": ["It includes the surface mucosa and submucosa but leaves the periosteum attached to bone", "It includes the surface mucosa, submucosa, and periosteum; replacing the periosteum in its original position promotes bone healing", "It includes the periosteum but excludes the submucosa to minimize bleeding", "It is elevated through an inherently vascular tissue plane, which explains why bleeding is generally extensive"], "answer": 1}, {"num": 6, "q": "When the buccal cortical plate is eroded by a pathological process, where should the incision outlining the flap be placed?", "options": ["Directly over the area of cortical erosion to minimize flap size", "At the gingival margin, regardless of whether underlying bone is intact", "Approximately 2–3 mm from the eroded area, within the adjacent soft tissue", "Approximately 6–8 mm away, in an area of intact bone"], "answer": 3}, {"num": 7, "q": "Which pairing correctly identifies two important mandibular structures at risk during flap incision and their potential sensory consequences?", "options": ["Lingual nerve: tongue anesthesia; mental nerve: chin and lip soft-tissue anesthesia", "Lingual nerve: lower lip anesthesia; mental nerve: anterior tongue anesthesia", "Lingual nerve: palatal anesthesia; mental nerve: tongue anesthesia", "Lingual nerve: chin anesthesia; mental nerve: posterior tongue anesthesia"], "answer": 0}, {"num": 8, "q": "Which incision strategy is most appropriate when a releasing incision is necessary near the mental foramen?", "options": ["Place the releasing incision directly over the mental foramen to allow direct visualization of the nerve", "Use a vertical incision through the facial aspect of the adjacent tooth to maximize access", "Prefer an envelope incision when possible; otherwise, place the releasing incision anterior or posterior to the mental foramen", "Place the releasing incision through the mental foramen region, provided the flap base is sufficiently broad"], "answer": 2}, {"num": 9, "q": "During reflection of a posterior palatal flap, which incision presents the greatest concern because of the vascular anatomy of the region?", "options": ["An incision along the palatal gingival sulcus of a maxillary molar", "A vertical-releasing incision in the posterior palate that may sever the greater palatine artery", "An anterior palatal incision near the incisive foramen", "An incision along the midline of the hard palate that avoids the posterior palatal region"], "answer": 1}, {"num": 10, "q": "Where should the terminal portion of a vertical-releasing incision cross the free gingival margin?", "options": ["Directly through the center of the facial surface of the tooth", "Through the center of the interdental papilla", "Across the crest of the canine eminence", "At the line angle of the tooth"], "answer": 3}, {"num": 11, "q": "Which statement best characterizes the three-cornered flap?", "options": ["It consists of an envelope incision with one releasing incision, provides greater apical access, and is generally closed beginning at the corner where the incisions meet", "It consists of an envelope incision with two releasing incisions and is preferred whenever extensive access is required", "It is a semicircular incision designed to expose a root apex while preserving the marginal gingiva", "It consists of a midline incision with two anterior releasing limbs and is primarily used for palatal torus removal"], "answer": 0}, {"num": 12, "q": "Which is the most important limitation of a semilunar incision?", "options": ["It cannot be used to approach a root apex", "It routinely compromises the papillae and gingival margin", "It provides limited access because the entire root of the tooth is not visible", "It requires two vertical-releasing incisions to maintain an adequate blood supply"], "answer": 2}, {"num": 13, "q": "When performing a Y incision for removal of a palatal torus, why should the two anterior limbs extend anteriorly to the canine region?", "options": ["To expose the greater palatine artery for ligation before reflecting the flap", "To avoid severing major branches of the greater palatine artery while providing additional access", "To ensure that the nasopalatine nerve remains within the reflected flap", "To minimize exposure of the thin tissue directly overlying the torus by limiting anterior access"], "answer": 1}, {"num": 14, "q": "During sulcular incision for a full-thickness flap, which technique is recommended?", "options": ["Use a No. 15 blade on a No. 3 handle, held in a pen grasp, making a smooth continuous incision from posterior to anterior while maintaining blade contact with bone", "Use a No. 15 blade held in a palm grasp, beginning anteriorly and directing the blade away from the bone", "Make multiple short, shallow strokes along the gingival margin, avoiding the interdental papillae", "Begin the incision at the center of the target tooth and extend posteriorly, keeping the blade within the soft tissue"], "answer": 0}, {"num": 15, "q": "During flap elevation, the sharp end of a No. 9 periosteal elevator is used to begin reflecting the papilla. If elevation is difficult at a particular location, what should be suspected?", "options": ["The periosteum is too vascular to be reflected safely at that site", "The flap is too broad and must be reduced before reflection can continue", "The incision may be incomplete, requiring additional incision before continuing elevation", "The underlying bone is necessarily too dense to permit periosteal elevation"], "answer": 2}, {"num": 16, "q": "Which retraction technique best protects a reflected mucoperiosteal flap?", "options": ["Apply apical pressure to the soft tissue to keep it away from the operative field", "Position the retractor against the reflected flap and pull it laterally with sufficient force to maintain visualization", "Place the retractor between the flap and bone, allowing the soft tissue to absorb the pressure", "Hold the retractor perpendicular to the bone and firmly against sound bone, without trapping soft tissue or placing the flap under tension"], "answer": 3}, {"num": 17, "q": "Which statement best summarizes the rationale for elective surgical extraction when closed extraction is expected to require excessive force?", "options": ["Surgical extraction is indicated only after both the tooth and surrounding bone have fractured", "A properly performed surgical extraction may be more conservative and less traumatic than prolonged, forceful closed extraction", "Closed extraction should always be continued until the tooth is mobile, even when substantial cortical expansion is unlikely", "Surgical extraction is primarily intended to reduce the need for postoperative irrigation and suturing"], "answer": 1}, {"num": 18, "q": "Which combination is most likely to make closed extraction difficult because the tooth is less readily displaced through socket expansion?", "options": ["A young patient with elastic bone and a single, straight root", "A recently erupted tooth with a thin buccal cortical plate and minimal root divergence", "A tooth with a short root and limited periodontal ligament attachment", "An older patient with dense, highly calcified bone and a thick buccal cortical plate"], "answer": 3}, {"num": 19, "q": "Which group consists entirely of factors identified in the lecture as potentially making closed extraction difficult?", "options": ["Dilacerated roots, hypercementosis, widely divergent roots, and endodontically treated teeth", "Short conical roots, elastic bone, minimal attrition, and limited root divergence", "Young bone, a thin buccal cortical plate, and a well-luxated single-rooted tooth", "Minimal crown caries, narrow roots, and a broad periodontal ligament space"], "answer": 0}, {"num": 20, "q": "A single-rooted tooth fractures during closed extraction, leaving a root remnant. What is the appropriate initial surgical approach?", "options": ["Immediately remove the entire buccal cortical plate overlying the root", "Elevate the root without direct visualization to preserve the reflected soft tissue", "Reflect a full-thickness flap to gain access and visualization, then determine whether bone removal is necessary", "Begin with a heavy elevator and use apical pressure to displace the root coronally"], "answer": 2}, {"num": 21, "q": "After reflecting a small envelope flap to expose a fractured root, which option should generally be attempted first if the root can be accessed without removing bone?", "options": ["Create a purchase point in the root with a bur and use a heavy elevator", "Reseat the extraction forceps under direct visualization, attempting to engage the periodontal ligament space more apically", "Remove buccal bone to a depth of two-thirds of the root before attempting extraction", "Use a Cryer elevator in the adjacent socket, regardless of root location"], "answer": 1}, {"num": 22, "q": "When using a straight elevator to retrieve a fractured root, why must the operator's hand be supported on an adjacent tooth or solid bone?", "options": ["To increase the apical force applied to the root and widen the socket rapidly", "To prevent displacement of the adjacent tooth during socket expansion", "To eliminate the need to visualize the periodontal ligament space", "To control the instrument and reduce the risk of slippage and injury to adjacent tissues"], "answer": 3}, {"num": 23, "q": "When surgical removal of buccal bone is required to retrieve a root, which combination most closely follows the lecture's recommendations?", "options": ["Remove bone across approximately twice the root's mesiodistal width and extend to the apical third", "Remove bone narrower than the root and extend only to the crestal margin", "Remove bone across approximately the root's mesiodistal width and vertically for about one-half to two-thirds of the root length", "Remove bone across the full width of the adjacent tooth and extend beyond the root apex"], "answer": 2}, {"num": 24, "q": "After appropriate bone removal, a root remains difficult to elevate. Which description of a purchase point is correct?", "options": ["An indentation approximately 3 mm in diameter, placed in the most apical portion of the area of bone removal and deep enough to engage an instrument", "A shallow groove placed at the coronal margin of the root to accommodate forceps beaks", "A perforation through the root apex that allows an elevator to engage the surrounding cancellous bone", "A horizontal notch made in adjacent cortical bone to provide leverage for a heavy elevator"], "answer": 0}, {"num": 25, "q": "Which postoperative step is particularly important for preventing delayed healing and a possible subperiosteal abscess several weeks after a single surgical extraction?", "options": ["Curette the entire socket aggressively, including intact bone surfaces, before suturing", "Irrigate only the central socket, leaving the flap-bone junction undisturbed", "Close the flap tightly before irrigation to prevent contamination", "Thoroughly irrigate the surgical field, paying particular attention to the area where the flap joins the bone"], "answer": 3}, {"num": 26, "q": "What is the principal objective of sectioning a multirooted tooth during surgical extraction?", "options": ["To preserve the crown as a single unit and minimize access to the roots", "To convert the tooth into individual root units that can be removed with less force", "To eliminate the need for flap reflection and irrigation", "To widen the socket by fracturing the interradicular bone before luxation"], "answer": 1}, {"num": 27, "q": "When sectioning a mandibular first molar with an intact crown, which sectioning pattern is described in the lecture?", "options": ["Separate the crown from both roots horizontally, then extract the roots together", "Separate the palatal portion of the crown from the buccal roots", "Section buccolingually to create a mesial half containing the mesial root and part of the crown, and a distal half containing the distal root and part of the crown", "Section mesiodistally to create two halves, each containing portions of both roots"], "answer": 2}, {"num": 28, "q": "In the described surgical technique for a mandibular first molar with an intact crown, which instrument is used to remove the remaining mesial root after the crown and distal root have been extracted?", "options": ["A Cryer elevator, engaged in the empty socket and rotated using the wheel-and-axle principle", "An upper universal forceps, applied with palatal pressure", "A root tip pick, used with firm apical pressure", "A bone file, used to displace the root coronally"], "answer": 0}, {"num": 29, "q": "When surgically removing a maxillary molar with an intact crown and widely divergent roots, which portion is removed with the crown after the two buccal roots are sectioned away?", "options": ["Both buccal roots", "The mesiobuccal root only", "The distobuccal root only", "The palatal root"], "answer": 3}, {"num": 30, "q": "Why should palatal force on the crown portion of a sectioned maxillary molar be avoided during its removal?", "options": ["It increases the risk of fracture of the mesiobuccal root during delivery", "It may fracture the palatal root away from the crown portion", "It directs the crown into the maxillary sinus before the roots are mobilized", "It prevents the buccal roots from being luxated with a straight elevator"], "answer": 1}, {"num": 31, "q": "When a maxillary molar crown is missing and the roots remain, what is the recommended order for delivering the roots after sectioning and luxation?", "options": ["Deliver the palatal root first, followed by both buccal roots", "Deliver all three roots simultaneously with upper molar forceps", "Deliver the two buccal roots first, followed by the palatal root", "Deliver the mesiobuccal root last because it is generally the easiest to retrieve"], "answer": 2}, {"num": 32, "q": "A small apical root fragment, approximately 2–4 mm long, remains after extraction. Which approach is most appropriate as an initial attempt when the circumstances are favorable for closed retrieval?", "options": ["Use irrigation and suction to visualize and mobilize the fragment, then inspect the socket to determine whether it remains", "Immediately reflect a three-cornered flap and remove the buccal cortical plate", "Apply strong apical pressure with a straight elevator to dislodge the fragment", "Use a heavy elevator to engage the root through the center of the socket without visualizing it"], "answer": 0}, {"num": 33, "q": "Which circumstance makes successful closed retrieval of a fractured root tip less likely?", "options": ["The tooth was well luxated and mobile before the fracture occurred", "The fragment is readily visible and can be irrigated and suctioned", "The fragment is small and located within an accessible periodontal ligament space", "The root has a bulbous hypercementosed apex with bony interferences"], "answer": 3}, {"num": 34, "q": "When using a root tip pick, which technique-related risk is correctly matched with the type of excessive force?", "options": ["Excessive lateral force can displace a root into the maxillary sinus, whereas apical force primarily bends the instrument", "Excessive apical force can displace the fragment into the maxillary sinus or floor of the mouth, whereas excessive lateral force can bend or fracture the instrument's delicate tip", "Excessive lateral force causes only temporary numbness, whereas apical force is necessary for safe retrieval", "Excessive apical force prevents root displacement, whereas lateral force reliably expands the periodontal ligament space"], "answer": 1}, {"num": 35, "q": "Which statement correctly distinguishes the small straight elevator technique from the root tip pick technique?", "options": ["The small straight elevator is reserved for fragments smaller than 2 mm, whereas the root tip pick is preferred for large root remnants", "The small straight elevator is used primarily to remove bone rather than to mobilize root fragments", "The small straight elevator can be wedged into the periodontal ligament space to deliver larger root fragments toward the occlusal plane", "The small straight elevator should be directed apically with sustained pressure until the root is displaced from the socket"], "answer": 2}, {"num": 36, "q": "Which statement accurately describes the open-window technique for root fragment retrieval?", "options": ["A flap, preferably a three-cornered flap, is reflected and limited buccal bone is removed to expose the root apex while preserving buccocrestal bone", "The entire buccal cortical plate is removed to expose the full root before delivery", "The fragment is retrieved through the existing socket without reflection of soft tissue", "A semilunar incision is used to remove the fragment by applying force directly through the root apex"], "answer": 0}, {"num": 37, "q": "Which combination best supports the decision to leave a fractured root tip in place rather than proceed with retrieval?", "options": ["A mobile, infected fragment measuring 6 mm that is close to the gingival surface", "A deeply embedded fragment with apical radiolucency that interferes with a planned prosthesis", "A small fragment that is superficial, asymptomatic, and likely to become exposed during healing", "A small fragment, less than approximately 4–5 mm, deeply embedded in bone, without infection or mobility"], "answer": 3}, {"num": 38, "q": "Which situation represents a significant reason to consider leaving a root fragment in place even when retrieval is technically possible?", "options": ["The fragment is mobile and associated with an active infection", "Retrieval would require excessive tissue destruction or pose a substantial risk to an important structure such as the inferior alveolar nerve", "The patient has not yet been informed that a fragment remains", "The fragment is superficial and likely to interfere with a future prosthesis"], "answer": 1}, {"num": 39, "q": "If a root tip is intentionally retained, which management protocol is most appropriate?", "options": ["Inform the patient only if symptoms develop and avoid further radiographs unless pain occurs", "Document the retained root in the clinical note but do not schedule follow-up if the patient is asymptomatic", "Inform the patient, obtain radiographic documentation of the root's size and location, arrange periodic follow-up over the next year, and document the instructions provided", "Schedule immediate surgical retrieval at the next appointment regardless of the risks associated with removal"], "answer": 2}, {"num": 40, "q": "Which statement best describes the rationale for removing maxillary teeth before mandibular teeth during multiple extractions?", "options": ["Maxillary anesthesia generally has a more rapid onset and shorter duration, debris is less likely to contaminate lower sockets, and maxillary extraction commonly relies more on buccal force", "Mandibular anesthesia disappears more rapidly, and maxillary teeth generally require greater vertical traction", "Maxillary teeth are always easier to remove, so their extraction eliminates the need for hemostasis during mandibular surgery", "Mandibular extraction first improves visualization by allowing maxillary bleeding to drain into the lower sockets"], "answer": 0}, {"num": 41, "q": "A 68-year-old patient requires extraction of a mandibular premolar. The tooth has advanced crown caries, and the buccal cortical plate is thick and dense. Initial forceps attempts produce little mobility, and increasing force would be required. What is the most appropriate next step?", "options": ["Continue forceps extraction with progressively greater rotational and apical forces", "Use a root tip pick before reflecting soft tissue to avoid creating a surgical wound", "Reflect a full-thickness flap, assess the need for bone removal, and section or remove bone as needed to facilitate controlled extraction", "Defer extraction until the buccal cortical plate becomes more elastic"], "answer": 2}, {"num": 42, "q": "During extraction of a mandibular third molar, you plan a vertical-releasing incision to improve access. Which approach best minimizes the risk of nerve injury and wound-healing complications?", "options": ["Place the incision directly over the facial surface of the adjacent tooth and extend it across the canine eminence", "Use an envelope incision if adequate; if a release is necessary, make it obliquely at the line angle and avoid bony prominences and the papilla", "Place the releasing incision through the interdental papilla to preserve the attached gingiva on both adjacent teeth", "Direct the incision toward the lingual aspect of the mandible to avoid the mental nerve"], "answer": 1}, {"num": 43, "q": "A mandibular first molar with an intact crown has widely divergent mesial and distal roots. You decide to section the tooth to reduce the force needed for extraction. Which approach is most appropriate?", "options": ["Section the tooth buccolingually, mobilize each half with straight elevators, and remove the separated portions independently", "Section the tooth mesiodistally so that each segment contains portions of both roots, then remove both segments together", "Remove the palatal root first with a Cryer elevator, followed by the two buccal roots", "Apply forceps to the intact crown and increase rotational force until the divergent roots fracture free"], "answer": 0}, {"num": 44, "q": "During extraction of a maxillary first molar, the crown and distal root are removed after the mesial root has been sectioned away. The mesial root remains in the socket. Which instrument and technique are most appropriate for its removal?", "options": ["A root tip pick driven apically into the root until the fragment becomes mobile", "An upper universal forceps placed around the remaining root and rotated palatally", "A bone file inserted into the empty distal socket to lever the mesial root upward", "A Cryer elevator placed in the empty socket and rotated so its tip engages the remaining root"], "answer": 3}, {"num": 45, "q": "During retrieval of a fractured maxillary premolar root, the root tip is small but lies close to the maxillary sinus. It was not well mobilized before fracture, and the operator cannot clearly visualize the periodontal ligament space. What is the best next step?", "options": ["Apply greater apical force with a straight elevator to create a path of removal", "Continue closed retrieval attempts using a root tip pick until the fragment is displaced", "Stop blind retrieval attempts, improve visualization, and transition to a controlled open technique if closed retrieval remains unsuccessful", "Direct the elevator distally into the socket to move the root away from the sinus"], "answer": 2}, {"num": 46, "q": "A 4-mm root fragment is deeply embedded in mandibular bone. There is no mobility or radiographic evidence of infection. Retrieval would require extensive bone removal near the inferior alveolar nerve, with a substantial risk of prolonged or permanent sensory disturbance. What is the most appropriate management consideration?", "options": ["Leave the fragment without informing the patient because it is asymptomatic", "Consider retaining the fragment after weighing the risks and benefits, informing the patient, documenting its location radiographically, and arranging follow-up", "Remove the fragment immediately because every retained root inevitably becomes infected", "Attempt retrieval using sustained apical pressure because the fragment's small size makes displacement unlikely"], "answer": 1}, {"num": 47, "q": "A patient is undergoing full-mouth extraction in preparation for complete dentures. Following extraction, the buccolingual plates are compressed and the ridge is inspected. No redundant soft tissue is present. Which approach best preserves the anatomy needed for future prosthetic rehabilitation?", "options": ["Mobilize the soft tissue extensively and achieve primary closure over every socket", "Remove additional cortical bone to flatten the ridge before evaluating the soft tissue", "Suture the mucosa under tension to reduce the depth of the extraction sockets", "Smooth sharp bony projections as needed, preserve ridge width, and avoid tension-producing primary closure that would reduce vestibular depth"], "answer": 3}, {"num": 48, "q": "During surgical extraction of a fractured root, the clinician has reflected the flap and removed bone, but the root remains difficult to elevate. A purchase point is planned. Which location and dimensions best match the recommended technique?", "options": ["A hole approximately 3 mm in diameter, sufficiently deep for instrument engagement, placed near the most apical part of the bone removal", "A shallow notch approximately 1 mm in diameter at the coronal edge of the root", "A hole approximately 6–8 mm in diameter centered on the root apex, extending into adjacent bone", "A groove across the adjacent tooth at the same vertical level as the root fracture"], "answer": 0}, {"num": 49, "q": "A patient requires removal of a maxillary molar with an intact crown and markedly divergent roots. After sectioning the two buccal roots away from the crown, you prepare to deliver the crown with the palatal root. Which direction of force is most appropriate?", "options": ["Primarily palatal force with strong vertical traction", "Equal buccal and palatal force combined with vigorous apical pressure", "Gentle but firm bucco-occlusal force, avoiding palatal pressure on the crown portion", "Primarily apical force along the long axis, followed by palatal rotation"], "answer": 2}, {"num": 50, "q": "A patient with severe periodontitis is undergoing extraction of the remaining teeth. After the bone has been smoothed, examination reveals substantial granulation tissue and redundant gingiva. Which management best promotes healing and preserves the ridge for denture construction?", "options": ["Leave granulation tissue in place to protect the underlying bone and suture all gingiva tightly over the sockets", "Remove granulation tissue, trim redundant gingiva to avoid overlap on reapproximation, and close the papillae without unnecessarily reducing vestibular depth", "Remove all attached gingiva and mobilize the remaining mucosa to obtain complete primary closure", "Avoid soft-tissue trimming because granulation tissue does not affect bleeding or healing"], "answer": 1}]}, {"id": "impacted", "title": "Management of Impacted Teeth", "questions": [{"num": 1, "q": "Which factor is the most common reason that a tooth becomes impacted?", "options": ["Excessive soft tissue covering the crown", "Inadequate dental arch length or space for eruption", "Dense overlying bone", "Genetic abnormalities that prevent eruption"], "answer": 1}, {"num": 2, "q": "According to the chapter, which statement best explains why early removal of impacted third molars is generally preferred?", "options": ["Younger patients have fully developed roots that are easier to elevate.", "Younger patients have denser bone that provides better elevator purchase.", "Early removal eliminates the possibility of all postoperative complications.", "Younger patients generally tolerate surgery better and experience more favorable healing."], "answer": 3}, {"num": 3, "q": "What is the recommended general time for removal of impacted third molars based on root development?", "options": ["Before any root formation begins", "After the roots are completely formed", "When roots are approximately one-third formed and before they are two-thirds formed", "Only after the patient experiences symptoms"], "answer": 2}, {"num": 4, "q": "Which combination most directly contributes to increased difficulty and risk when third molar removal is delayed until later adulthood?", "options": ["Denser, less elastic bone and fully formed roots that may be near vital structures", "Wider periodontal ligament spaces and more flexible bone", "Larger follicular spaces and incomplete root formation", "Faster healing and greater bone regeneration"], "answer": 0}, {"num": 5, "q": "Why can an impacted mandibular third molar increase the risk of periodontal disease affecting the adjacent second molar?", "options": ["It consistently causes generalized periodontal attachment loss throughout the mouth.", "It prevents eruption of the mandibular first molar.", "It causes the second molar's mesial root to resorb in every case.", "It can contribute to distal bone loss and apical migration of the gingival attachment on the second molar."], "answer": 3}, {"num": 6, "q": "Which statement about pericoronitis is most accurate?", "options": ["It occurs only in immunocompromised patients.", "It involves inflammation and infection of soft tissue around the crown of a partially impacted tooth.", "It is caused exclusively by bacteria introduced during dental treatment.", "It cannot occur unless the impacted tooth is completely covered by bone."], "answer": 1}, {"num": 7, "q": "A follicular space around an impacted tooth measuring greater than approximately 3 mm should raise concern for which condition, according to the chapter?", "options": ["Dentigerous cyst", "Periapical granuloma", "Condensing osteitis", "External cervical resorption"], "answer": 0}, {"num": 8, "q": "Which statement about asymptomatic, completely bony impacted third molars in patients over 30 years old is consistent with the chapter?", "options": ["They should always be removed before age 35.", "They must be removed because cystic degeneration is inevitable.", "They may be left in place unless pathology develops.", "They require extraction whenever roots are fully formed."], "answer": 2}, {"num": 9, "q": "Which of the following is identified as a contraindication-related consideration when deciding whether to remove an impacted tooth?", "options": ["The presence of a broad follicular space", "The risk of damaging adjacent nerves, teeth, or existing bridges", "The presence of incomplete root formation", "The patient's ability to maintain routine oral hygiene"], "answer": 1}, {"num": 10, "q": "Why may an impacted tooth beneath a tissue-borne prosthesis become problematic after the prosthesis has been constructed?", "options": ["The prosthesis accelerates root formation in the impacted tooth.", "The prosthesis permanently prevents alveolar resorption.", "The impacted tooth necessarily becomes ankylosed.", "Ridge resorption may bring the tooth closer to the surface, where pressure can cause soft-tissue ulceration and infection."], "answer": 3}, {"num": 11, "q": "What is the primary factor determining the difficulty of removing an impacted tooth?", "options": ["Accessibility", "Patient gender", "Presence of a follicular sac", "The patient's reported pain level"], "answer": 0}, {"num": 12, "q": "Which imaging approach is identified as the imaging of choice for planning removal of impacted third molars?", "options": ["Bitewing radiography", "Occlusal radiography", "Panoramic radiography", "Periapical radiography in every case, regardless of visibility"], "answer": 2}, {"num": 13, "q": "When is CBCT particularly useful in the preoperative assessment of an impacted mandibular third molar?", "options": ["Whenever the tooth is partially erupted, regardless of anatomy", "When the tooth appears close to or superimposed over the inferior alveolar canal on a panoramic radiograph", "Only when a dentigerous cyst has already been diagnosed", "Only when the roots are completely fused"], "answer": 1}, {"num": 14, "q": "Which mandibular third molar angulation is generally the least difficult to remove, especially when partially impacted?", "options": ["Distoangular", "Horizontal", "Vertical", "Mesioangular"], "answer": 3}, {"num": 15, "q": "Why is a distoangular mandibular third molar particularly difficult to remove?", "options": ["Its extraction pathway tends to run into the mandibular ramus.", "Its crown is always completely above the alveolar bone.", "It invariably has widely divergent roots.", "Its follicular space is always absent."], "answer": 0}, {"num": 16, "q": "In the Pell and Gregory ramus classification, what characterizes a Class 2 mandibular third molar impaction?", "options": ["The crown is completely anterior to the ramus.", "The tooth is completely embedded within the ramus.", "Approximately half of the crown is covered by the ramus.", "The occlusal surface is below the cervical line of the second molar."], "answer": 2}, {"num": 17, "q": "In the Pell and Gregory depth classification, which description corresponds to Class C?", "options": ["The impacted tooth's occlusal surface is level with the second molar's occlusal plane.", "The impacted tooth's occlusal surface is below the cervical line of the second molar.", "The impacted tooth's occlusal surface lies between the second molar's occlusal plane and cervical line.", "The crown is entirely anterior to the mandibular ramus."], "answer": 1}, {"num": 18, "q": "Which combination would generally represent the greatest difficulty for a mandibular third molar extraction?", "options": ["Mesioangular, Class 1 ramus relationship, Class A depth", "Vertical, Class 1 ramus relationship, Class A depth", "Mesioangular, Class 2 ramus relationship, Class B depth", "Distoangular, Class 3 ramus relationship, Class C depth"], "answer": 3}, {"num": 19, "q": "Which root morphology is generally more straightforward to remove?", "options": ["Fused, conical roots", "Widely divergent roots with severe curvature", "Sharply hooked roots", "Long roots with pronounced dilacerations"], "answer": 0}, {"num": 20, "q": "How does a wider periodontal ligament space generally affect extraction difficulty?", "options": ["It increases difficulty by limiting tooth mobility.", "It has no relationship to extraction difficulty.", "It generally makes removal more straightforward.", "It increases the likelihood of tuberosity fracture in every case."], "answer": 2}, {"num": 21, "q": "Why may a tooth with less than one-third root formation be difficult to elevate?", "options": ["The roots are more likely to be fully developed and dilacerated.", "The crown may roll within the socket rather than elevate readily.", "The periodontal ligament space is always absent.", "The surrounding bone is necessarily more calcified."], "answer": 1}, {"num": 22, "q": "Which factor generally makes bone removal more difficult during impacted tooth extraction?", "options": ["Younger age and more elastic bone", "A broad follicular space", "A wider periodontal ligament space", "Older age and denser, less expandable bone"], "answer": 3}, {"num": 23, "q": "What is the principal concern when a mandibular third molar's roots are closely related to the inferior alveolar canal?", "options": ["Injury to the lingual artery is inevitable.", "Maxillary sinusitis is likely.", "Inferior alveolar nerve injury may cause altered sensation of the lower lip and chin.", "The mandibular second molar will always require endodontic treatment."], "answer": 2}, {"num": 24, "q": "Which statement correctly describes a soft-tissue impaction under the insurance classification system?", "options": ["The tooth's height of contour is above the alveolar bone, and the superficial portion is covered only by soft tissue.", "The tooth is completely encased in bone and not visible after flap reflection.", "The entire crown lies below the alveolar crest.", "The tooth must always be sectioned into separate roots."], "answer": 0}, {"num": 25, "q": "Which statement about the insurance categories of soft-tissue, partial-bony, and complete-bony impactions is correct?", "options": ["They directly predict the likelihood of nerve injury.", "Complete-bony impactions are always easier than partial-bony impactions.", "They are based primarily on the angulation of the impacted tooth.", "They describe the tooth's relationship to overlying soft tissue and bone, not its overall extraction difficulty or complication likelihood."], "answer": 3}, {"num": 26, "q": "Which angulation is generally the most difficult for removal of an impacted maxillary third molar?", "options": ["Vertical", "Mesioangular", "Distoangular", "All angulations are equally difficult"], "answer": 1}, {"num": 27, "q": "Why are palatally positioned maxillary third molars generally more difficult to remove than buccally positioned ones?", "options": ["Palatal teeth always have longer roots.", "Palatal teeth cannot be accessed through a flap.", "More bone may need to be removed, and the approach risks injury to nerves and vessels near the palatine foramina.", "Buccally positioned teeth are always completely erupted."], "answer": 2}, {"num": 28, "q": "Which two additional anatomical factors specifically affect maxillary third molar removal compared with mandibular third molar removal?", "options": ["The maxillary sinus and maxillary tuberosity", "The inferior alveolar canal and lingual nerve", "The mandibular ramus and mental foramen", "The mandibular canal and sublingual space"], "answer": 0}, {"num": 29, "q": "Which situation increases the risk of maxillary tuberosity fracture during third molar removal?", "options": ["A young patient with elastic bone and fused conical roots", "A wide periodontal ligament space and minimal elevator force", "A broad follicular space and shallow impaction", "An older patient with nonelastic bone, bulbous divergent roots, and a large pneumatized maxillary sinus"], "answer": 3}, {"num": 30, "q": "Which statement about impacted maxillary canines is correct?", "options": ["Panoramic radiography is always superior to CBCT for determining their position.", "CBCT is identified as the best way to determine their position.", "Palatally positioned canines are always easier to remove than labially positioned canines.", "Orthodontic repositioning is not an option once a canine is impacted."], "answer": 1}, {"num": 31, "q": "During surgical exposure of a labially positioned impacted canine for orthodontic repositioning, why may the flap be apically repositioned at closure?", "options": ["To cover the entire crown with excess movable mucosa", "To eliminate the need for orthodontic traction", "To help maintain keratinized tissue", "To prevent root formation from continuing"], "answer": 2}, {"num": 32, "q": "Which sequence best represents the general surgical steps for removing an impacted tooth?", "options": ["Gain access with a flap, assess and remove necessary bone, section if needed, deliver the tooth, then smooth bone, irrigate, and close.", "Section the tooth before obtaining access, close the flap, then remove bone.", "Elevate the tooth before reflecting soft tissue, then irrigate only if bleeding persists.", "Remove all surrounding bone first, close the wound, and then section the tooth."], "answer": 0}, {"num": 33, "q": "Why is an envelope flap generally preferred for impacted third molar removal?", "options": ["It always provides better apical visibility than a three-cornered flap.", "It prevents the need for postoperative sutures in every case.", "It can be extended directly posteriorly without concern for the lingual nerve.", "It is generally quicker to suture and heals better than a three-cornered flap."], "answer": 3}, {"num": 34, "q": "When should a three-cornered flap with a releasing incision be considered?", "options": ["Whenever the tooth is fully erupted and no surgical access is needed", "When greater access or visibility, particularly toward the apical portion of the tooth, is required", "Only when a palatal nerve injury has already occurred", "To avoid reflecting a full-thickness mucoperiosteal flap"], "answer": 1}, {"num": 35, "q": "Which principle is important when designing an incision for an impacted third molar?", "options": ["The incision should be placed over a bony defect to minimize tissue tension.", "The incision should extend straight posteriorly along the mandibular ramus.", "The incision should be positioned to allow closure over solid bone and avoid vital anatomical structures.", "Two releasing incisions should routinely be used to maximize access."], "answer": 2}, {"num": 36, "q": "During removal of an impacted mandibular third molar, which bone-removal approach is recommended initially?", "options": ["Remove bone on the occlusal, buccal, and distal aspects down to the cervical line as indicated.", "Remove the lingual cortical plate first to expose the roots.", "Remove only apical bone, leaving the crown fully covered.", "Remove all bone around the second molar before reflecting the flap."], "answer": 0}, {"num": 37, "q": "Why should a restorative dental handpiece not be used for bone removal or sectioning impacted third molars?", "options": ["It cannot cut tooth structure.", "It always causes injury to the inferior alveolar nerve.", "It produces no heat during use.", "The chapter specifically states that a restorative handpiece should never be used for these surgical tasks."], "answer": 3}, {"num": 38, "q": "In mandibular third molar surgery, how is sectioning generally used to facilitate removal?", "options": ["Primarily to expand the buccal and lingual cortical plates by luxation", "To create an unimpeded pathway for delivery while limiting unnecessary bone removal", "To avoid the need for any bone removal", "To ensure that the crown and roots are always removed as a single unit"], "answer": 1}, {"num": 39, "q": "Which statement best describes removal of impacted maxillary third molars?", "options": ["They are routinely sectioned because maxillary bone is always dense.", "They require extensive bone removal in every case.", "They are rarely sectioned because overlying bone is often thin and relatively elastic.", "They should always be elevated in the distolingual direction."], "answer": 2}, {"num": 40, "q": "During delivery of an impacted maxillary third molar, which action is consistent with the chapter's guidance?", "options": ["Apply excessive anterior pressure to prevent posterior displacement.", "Avoid palpating the tuberosity because it does not provide useful information.", "Direct the tooth toward the infratemporal space if access is limited.", "Use controlled elevator pressure, generally directing the tooth distobuccally and occlusally while monitoring its path of delivery."], "answer": 3}, {"num": 41, "q": "A 19-year-old patient presents for removal of a mesioangular mandibular third molar. The tooth has a Class 1 ramus relationship and Class A depth, with roots approximately halfway formed. Which assessment is most appropriate?", "options": ["The extraction is exceptionally difficult because incomplete root formation prevents elevator purchase.", "The extraction is likely to require extensive distal bone removal because mesioangular impactions are the most difficult angulation.", "The combination generally represents one of the more straightforward impacted third molar extractions.", "The tooth should be retained until the roots are completely formed to improve surgical access."], "answer": 2}, {"num": 42, "q": "A 38-year-old patient has an asymptomatic, deeply impacted third molar that has remained unchanged for years. Radiographs show an intact layer of overlying bone and no apparent pathology. Based on the chapter's general guidelines, what is the most appropriate approach?", "options": ["Remove the tooth immediately because all impacted teeth become pathological with age.", "Consider retaining the tooth and performing radiographic evaluation every one to two years.", "Perform an operculectomy to prevent future cyst formation.", "Defer all future radiographic evaluation unless severe pain develops."], "answer": 1}, {"num": 43, "q": "A patient presents with a partially impacted mandibular third molar, localized opercular swelling, soreness, and no fever or facial swelling. Which initial management best matches the chapter's recommendations for mild pericoronitis?", "options": ["Mechanically debride beneath the operculum, irrigate the area, and recommend appropriate home irrigation.", "Immediately perform extensive surgical extraction regardless of the severity of the infection.", "Prescribe systemic antibiotics as the only treatment and avoid local irrigation.", "Perform an operculectomy as definitive treatment without addressing the impacted tooth."], "answer": 0}, {"num": 44, "q": "A patient with pericoronitis develops significant trismus, a temperature of 102°F, facial swelling, increasing pain, and malaise. What is the most appropriate next step according to the chapter?", "options": ["Recommend home saline irrigation and routine follow-up in several weeks.", "Perform an operculectomy and discharge the patient without further evaluation.", "Proceed with routine extraction in the dental office without referral.", "Refer the patient to an oral and maxillofacial surgeon because of concern for significant infection and potential fascial space spread."], "answer": 3}, {"num": 45, "q": "A 22-year-old patient has a horizontal mandibular third molar impacted against the second molar. After adequate bone removal, which surgical sequence is most consistent with the chapter?", "options": ["Remove the roots first, then section the crown and deliver it distally.", "Luxate the entire tooth buccally to expand the cortical plates, avoiding sectioning.", "Section the crown from the roots at the cervical line, remove the crown, then deliver the roots with a Cryer elevator, separating the roots if necessary.", "Section the tooth at the apices and deliver the crown and roots together through the distal space."], "answer": 2}, {"num": 46, "q": "A 26-year-old patient requires removal of a distoangular mandibular third molar. Which operative consideration is particularly important?", "options": ["The tooth should be elevated mesially because the extraction pathway is directed away from the ramus.", "Significant distal bone removal may be needed because the tooth tends to rotate distally into the mandibular ramus during elevation.", "The distal crown should always be retained to provide access to the roots.", "Bone removal should be limited to the occlusal surface because distal bone does not affect delivery."], "answer": 1}, {"num": 47, "q": "A 56-year-old patient has a mesioangular impacted maxillary third molar. The patient has dense bone, bulbous divergent roots, and a large pneumatized maxillary sinus. Which complication is of particular concern during removal?", "options": ["Fracture of the inferior alveolar canal", "Direct injury to the mandibular lingual nerve", "Fracture of the mandibular ramus", "Fracture of the maxillary tuberosity"], "answer": 3}, {"num": 48, "q": "A surgeon is planning removal of an impacted mandibular third molar whose roots appear superimposed over the inferior alveolar canal on a panoramic radiograph. Which additional assessment may best clarify the anatomical relationship and help guide surgical decisions?", "options": ["CBCT imaging", "Bitewing radiography", "Occlusal examination alone", "Pulp vitality testing of the third molar"], "answer": 0}, {"num": 49, "q": "During removal of an impacted mandibular third molar, the surgeon needs greater access to the apical portion of the tooth than the envelope flap provides. Which modification is most appropriate?", "options": ["Extend the incision straight posteriorly along the mandible without lateral divergence.", "Make multiple releasing incisions to maximize flap mobility.", "Consider a three-cornered flap with a releasing incision while maintaining an adequate flap base and protecting vital structures.", "Continue reflecting the envelope flap until the tissue tears, then extend the incision."], "answer": 2}, {"num": 50, "q": "Following removal of an impacted third molar, the surgeon has completed tooth delivery. Which sequence best reflects the recommended final wound management?", "options": ["Close the flap immediately, then irrigate through the suture line and assess hemostasis later.", "Smooth sharp bone, remove debris, irrigate thoroughly beneath the flap, remove any remaining follicular tissue, inspect the wound, confirm hemostasis, and close as indicated.", "Leave bone chips and follicular remnants in place to encourage bone formation, then apply gauze.", "Avoid irrigation after bone smoothing to prevent disruption of the blood clot."], "answer": 1}]}, {"id": "anesthesia", "title": "Clinical Anesthesia Review", "questions": [{"num": 1, "q": "Which two factors are identified as major contributors to a patient's fear of the dentist?", "options": ["Pain and loss of control", "Finances and fear", "Needles and previous trauma", "Anxiety and embarrassment"], "answer": 1}, {"num": 2, "q": "Which approach is emphasized as the first priority when attempting to provide a good patient experience during local anesthesia?", "options": ["Maximize the speed of injection", "Explain the procedure and expected sensations beforehand", "Avoid discussing the injection with the patient", "Use topical anesthesia for every injection"], "answer": 1}, {"num": 3, "q": "Which statement best reflects the review's guidance regarding communication with pediatric patients?", "options": ["Tell the child the injection will not hurt", "Avoid discussing the injection until immediately before administration", "Never lie to a child, and choose words carefully", "Explain that pressure should never be felt"], "answer": 2}, {"num": 4, "q": "According to the review, which factor generally decreases injection discomfort?", "options": ["Increasing the injection speed", "Decreasing the injection speed", "Using a larger-gauge needle", "Avoiding topical anesthetic"], "answer": 1}, {"num": 5, "q": "Why are palatal injections generally more uncomfortable than many other intraoral injections?", "options": ["The palate contains a higher concentration of proprioceptive fibers", "There is limited loose connective tissue available to absorb the deposited solution", "Palatal nerves are larger than the inferior alveolar nerve", "The palatal mucosa is significantly thinner than the buccal mucosa"], "answer": 1}, {"num": 6, "q": "Which injections are specifically identified as involving nerves accompanied by larger blood vessels and therefore requiring particular attention to aspiration?", "options": ["Mental and incisive", "Greater palatine and nasopalatine", "Inferior alveolar and posterior superior alveolar", "Middle superior alveolar and anterior superior alveolar"], "answer": 2}, {"num": 7, "q": "Why should sufficient time be allowed after administration of a local anesthetic before beginning treatment?", "options": ["All local anesthetics require at least five minutes to reach the bloodstream", "Onset varies according to the anesthetic and precision of drug deposition", "Local anesthetic must first be metabolized by the liver", "Pulpal anesthesia develops only after the patient loses proprioception"], "answer": 1}, {"num": 8, "q": "For mandibular procedures involving molars or premolars, which combination is recommended?", "options": ["Mental and incisive nerve blocks", "Inferior alveolar and long buccal nerve blocks", "Lingual and mental nerve blocks", "Buccal and incisive nerve blocks"], "answer": 1}, {"num": 9, "q": "Which statement regarding assessment of local anesthesia is emphasized?", "options": ["Asking whether the patient's lip feels numb is sufficient", "Asking whether the patient's tongue feels numb is the preferred test", "Testing the patient's response to a painful stimulus is more appropriate", "Proprioception should be absent before treatment begins"], "answer": 2}, {"num": 10, "q": "Which sensory modalities are reliably lost with effective local anesthesia?", "options": ["Pain and temperature", "Pressure and proprioception", "Touch and proprioception", "Pressure and temperature only"], "answer": 0}, {"num": 11, "q": "Which sensation may remain during an extraction despite adequate local anesthesia?", "options": ["Sharp pain", "Temperature", "Proprioception and pressure", "Pain from the tooth pulp"], "answer": 2}, {"num": 12, "q": "What should the patient be specifically warned they may experience during an extraction despite adequate anesthesia?", "options": ["Complete loss of sensation", "Significant pressure", "Persistent sharp pain", "Loss of proprioception"], "answer": 1}, {"num": 13, "q": "What does needle gauge describe?", "options": ["The length of the needle from tip to hub", "The diameter of the needle lumen", "The volume of anesthetic delivered", "The distance between the bevel and hub"], "answer": 1}, {"num": 14, "q": "Which statement correctly compares a 25-gauge needle with a 30-gauge needle?", "options": ["A 25-gauge needle has a smaller lumen", "A 25-gauge needle has a larger lumen", "A 25-gauge needle has greater deflection", "A 25-gauge needle has greater resistance to aspiration"], "answer": 1}, {"num": 15, "q": "Which needle demonstrates the greatest degree of deflection according to the review?", "options": ["25-gauge", "27-gauge", "30-gauge", "All three demonstrate equivalent deflection"], "answer": 2}, {"num": 16, "q": "Which needle length is approximately 30–32 mm?", "options": ["Extra short", "Short", "Long", "Intermediate"], "answer": 2}, {"num": 17, "q": "Which needle length is approximately 20–21 mm?", "options": ["Long", "Short", "Extra short", "Extended short"], "answer": 1}, {"num": 18, "q": "Which statement regarding needle breakage is most likely true?", "options": ["25-gauge needles are most likely to break at the hub", "30-gauge needles account for the majority of documented hub fractures", "Needle breakage is unrelated to bending", "Needle breakage is most likely at the bevel"], "answer": 1}, {"num": 19, "q": "Which action specifically increases the risk of needle fracture at the hub?", "options": ["Aspirating before injection", "Using a long needle", "Bending the needle at the hub", "Using a 25-gauge needle"], "answer": 2}, {"num": 20, "q": "What does “needle hubbing” refer to?", "options": ["Bending the needle before insertion", "Injecting local anesthetic directly into the hub", "Inserting the needle until the hub reaches the tissue", "Aspirating while the needle is positioned at the hub"], "answer": 2}, {"num": 21, "q": "Which needle is specifically contraindicated for an inferior alveolar nerve block?", "options": ["25-gauge long", "27-gauge long", "27-gauge short", "30-gauge"], "answer": 3}, {"num": 22, "q": "Which symptoms may occur following a retained or broken dental needle?", "options": ["Dysphagia and trismus", "Hyperesthesia and diplopia", "Dysarthria and tinnitus", "Facial swelling and epistaxis only"], "answer": 0}, {"num": 23, "q": "What is the recommended priority when a broken needle can be retrieved?", "options": ["Observe for spontaneous migration", "Immediate retrieval when possible", "Continue treatment and retrieve it at the next visit", "Administer additional local anesthetic before deciding"], "answer": 1}, {"num": 24, "q": "Which technique is recommended before administration of a local anesthetic injection?", "options": ["Leave the mucosa moist to facilitate penetration", "Dry the area and apply topical anesthetic", "Apply pressure only after needle penetration", "Inject topical anesthetic directly into the submucosa"], "answer": 1}, {"num": 25, "q": "Approximately how long should topical anesthetic be allowed to act when applied to dry mucosa?", "options": ["Less than 1 minute", "2–3 minutes", "5–7 minutes", "10 minutes"], "answer": 0}, {"num": 26, "q": "Which limitation of topical anesthetic is specifically emphasized?", "options": ["It has a delayed onset", "It frequently causes systemic toxicity", "It does not penetrate deeply enough to eliminate discomfort from deeper anesthetic deposition", "It cannot be used on dry mucosa"], "answer": 2}, {"num": 27, "q": "Which of the following is listed as a method for distracting a patient during injection?", "options": ["Asking the patient to hold their breath", "Wiggling the cheek or engaging the patient in conversation", "Applying firm pressure directly over the injection needle", "Having the patient close their eyes and remain silent"], "answer": 1}, {"num": 28, "q": "Which adjunct is specifically identified as potentially useful when anxiety remains significant despite communication and distraction techniques?", "options": ["Intramuscular epinephrine", "Oral sedatives or nitrous oxide", "Additional topical anesthetic only", "Bilateral nerve blocks"], "answer": 1}, {"num": 29, "q": "Which local anesthetic is identified as Carbocaine?", "options": ["Lidocaine 2%", "Mepivacaine 3%", "Articaine 4%", "Bupivacaine 0.5%"], "answer": 1}, {"num": 30, "q": "Which local anesthetic formulation is listed as 2% with 1:100,000 epinephrine?", "options": ["Carbocaine", "Lidocaine", "Septocaine", "Marcaine"], "answer": 1}, {"num": 31, "q": "Which formulation is identified as Septocaine?", "options": ["2% lidocaine with 1:100,000 epinephrine", "3% mepivacaine", "4% articaine with 1:100,000 epinephrine", "0.5% bupivacaine with 1:200,000 epinephrine"], "answer": 2}, {"num": 32, "q": "Which formulation is identified as Marcaine?", "options": ["0.5% with 1:200,000 epinephrine", "4% with 1:100,000 epinephrine", "3% without vasoconstrictor", "2% with 1:100,000 epinephrine"], "answer": 0}, {"num": 33, "q": "For the restorative clinic, one cartridge can be divided among which three nerves for a mandibular molar/premolar procedure?", "options": ["IAN, mental, incisive", "IAN, lingual, buccal", "Lingual, mental, buccal", "IAN, incisive, lingual"], "answer": 1}, {"num": 34, "q": "According to the restorative clinic cartridge distribution, what portion is initially allocated to the inferior alveolar nerve block?", "options": ["One-fourth of the cartridge", "One-third of the cartridge", "One-half of the cartridge", "Two-thirds of the cartridge"], "answer": 2}, {"num": 35, "q": "Which nerve is anesthetized as the needle is withdrawn during an inferior alveolar nerve block?", "options": ["Mental nerve", "Lingual nerve", "Buccal nerve", "Incisive nerve"], "answer": 1}, {"num": 36, "q": "Where is the lingual nerve located relative to the inferior alveolar nerve?", "options": ["Lateral and posterior", "Medial and anterior", "Superior and lateral", "Inferior and posterior"], "answer": 1}, {"num": 37, "q": "Which nerve is targeted during the long buccal nerve block?", "options": ["The buccal nerve as it passes over the anterior aspect of the ramus", "The lingual nerve immediately before it enters the mandibular foramen", "The mental nerve as it exits the mental foramen", "The incisive nerve within the mandibular canal"], "answer": 0}, {"num": 38, "q": "For the long buccal nerve block, where is the target injection area located?", "options": ["Directly over the mental foramen", "Just distal and buccal to the last molar", "At the height of the mucobuccal fold over the first premolar", "Immediately lingual to the mandibular canine"], "answer": 1}, {"num": 39, "q": "Which nerve block provides anesthesia of the maxillary molars but has an important exception involving the first molar?", "options": ["MSA block", "ASA block", "PSA block", "Greater palatine block"], "answer": 2}, {"num": 40, "q": "Which root of the maxillary first molar is specifically identified as an exception to PSA pulpal anesthesia?", "options": ["Distobuccal root", "Palatal root", "Mesiobuccal root", "Distolingual root"], "answer": 2}, {"num": 41, "q": "A patient is scheduled for extraction of a mandibular first molar. The student administers an inferior alveolar nerve block but does not provide anesthesia to the buccal nerve. Which additional injection is most appropriate?", "options": ["Mental nerve block", "Incisive nerve block", "Long buccal nerve block", "Greater palatine nerve block"], "answer": 2}, {"num": 42, "q": "A student is performing an inferior alveolar nerve block. The needle has contacted bone after advancing approximately 20–25 mm. What should the student do next according to the described technique?", "options": ["Advance another 5–10 mm and deposit anesthetic", "Withdraw approximately 1–2 mm, aspirate, and inject if negative", "Withdraw completely and redirect toward the contralateral side", "Rotate the needle 180 degrees and immediately inject"], "answer": 1}, {"num": 43, "q": "During an inferior alveolar nerve block, the student positions the syringe barrel over the patient's ipsilateral molars rather than over the contralateral premolars. Which aspect of the technique has been incorrectly performed?", "options": ["Needle gauge selection", "Syringe orientation", "Injection depth", "Aspiration technique"], "answer": 1}, {"num": 44, "q": "A patient requires anesthesia limited to the mandibular anterior teeth, and a full quadrant block is unnecessary. Which block described in the review is specifically indicated for this situation?", "options": ["Inferior alveolar nerve block", "Mental and incisive nerve block", "Long buccal nerve block", "Lingual nerve block"], "answer": 1}, {"num": 45, "q": "A clinician performs a mental nerve block and expects the mandibular incisors to become anesthetized. The patient still responds to pulpal testing. Which explanation best fits?", "options": ["The mental nerve does not provide pulpal anesthesia to the anterior mandibular teeth unless the incisive branch is anesthetized", "The mental nerve only anesthetizes the lingual gingiva", "The mental nerve crosses the midline before entering the mandibular canal", "The mental nerve is anesthetized only with a long needle"], "answer": 0}, {"num": 46, "q": "A patient requires anesthesia of the maxillary premolars and the mesiobuccal root of the first molar. The clinician notes that the MSA nerve is absent in many patients. Which statement from the review best explains this finding?", "options": ["The MSA is present in 28% and absent in 72%", "The MSA is present in 72% and absent in 28%", "The MSA is present only in patients with two roots on the first premolar", "The MSA is absent whenever the PSA nerve is present"], "answer": 0}, {"num": 47, "q": "A clinician performs a PSA nerve block and encounters bone much earlier than expected during needle advancement. What is the most appropriate correction?", "options": ["Increase the medial angulation", "Slowly retract, move the syringe barrel toward the occlusal plane, and redirect slightly more laterally", "Advance farther until the needle reaches 16 mm", "Withdraw completely and change to a 30-gauge needle"], "answer": 1}, {"num": 48, "q": "A patient has a coagulation disorder and requires maxillary posterior anesthesia. The clinician is considering a PSA block. Which concern should be taken into account?", "options": ["Increased risk of nerve damage from the greater palatine nerve", "Increased risk of hematoma due to the pterygoid plexus and possible maxillary artery puncture", "Increased risk of bilateral anesthesia", "Increased risk of permanent pulpal necrosis"], "answer": 1}, {"num": 49, "q": "A patient requires anesthesia of the posterior palatal soft tissues for an extraction. The clinician identifies the greater palatine foramen approximately 1 cm medial to the junction of the second and third molars. Which additional step is specifically recommended before needle penetration?", "options": ["Apply pressure over the foramen until the tissue blanches", "Inject the full cartridge immediately", "Position the needle parallel to the occlusal plane", "Place the needle directly into the foramen"], "answer": 0}, {"num": 50, "q": "A patient requires anesthesia of the anterior hard palate from canine to canine. The clinician wants to accomplish this with a single injection. Which block is most appropriate?", "options": ["Greater palatine nerve block", "Mental nerve block", "Nasopalatine nerve block", "Middle superior alveolar nerve block"], "answer": 2}]}, {"id": "instrumentation", "title": "Instrumentation for Basic Oral Surgery", "questions": [{"num": 1, "q": "Which scalpel handle is identified as the most commonly used handle with disposable blades for oral surgery?", "options": ["No. 7 handle", "No. 3 handle", "No. 9 handle", "No. 15 handle"], "answer": 1}, {"num": 2, "q": "Which scalpel blade is most commonly used for intraoral surgery and is particularly suited for incisions around teeth and through soft tissue?", "options": ["No. 10", "No. 11", "No. 12", "No. 15"], "answer": 3}, {"num": 3, "q": "A clinician needs to make a small stab incision for incision and drainage of an abscess. Which blade is most appropriate based on the lecture?", "options": ["No. 10", "No. 11", "No. 12", "No. 15"], "answer": 1}, {"num": 4, "q": "Which characteristic most specifically distinguishes the No. 12 scalpel blade from the No. 11 blade?", "options": ["The No. 12 has a hooked configuration", "The No. 12 is substantially larger and wider", "The No. 12 has a blunt, rounded tip", "The No. 12 is designed primarily for bone incision"], "answer": 0}, {"num": 5, "q": "When loading a disposable scalpel blade onto a No. 3 handle, which technique is recommended?", "options": ["Hold the sharpened edge with forceps and slide it over the handle", "Hold the blade along its reinforced, unsharpened edge with a needle holder", "Hold the blade directly with the thumb and index finger", "Clamp the tip of the blade with a hemostat and twist it into position"], "answer": 1}, {"num": 6, "q": "When making a full-thickness mucoperiosteal incision, the scalpel should penetrate:", "options": ["Mucosa only, stopping immediately superficial to periosteum", "Mucosa and periosteum down to bone in the same stroke", "Periosteum first, followed by mucosa in a separate stroke", "Mucosa and cortical bone to facilitate flap elevation"], "answer": 1}, {"num": 7, "q": "What is the primary reason for holding mobile tissue under tension during scalpel incision?", "options": ["To prevent bleeding from the underlying bone", "To allow the blade to incise rather than push the mucosa away", "To prevent the blade from becoming dull", "To eliminate the need for a tissue retractor"], "answer": 1}, {"num": 8, "q": "Why may more than one scalpel blade be required during a single surgical operation?", "options": ["Scalpel blades are designed for only one incision", "Blades dull easily, particularly with contact with hard tissue or repeated strokes through keratinized tissue", "Different portions of the incision must always be made with different blade sizes", "A No. 15 blade cannot penetrate periosteum"], "answer": 1}, {"num": 9, "q": "Which instrument is the primary instrument for reflecting a full-thickness mucoperiosteal flap?", "options": ["Minnesota retractor", "No. 9 Molt periosteal elevator", "Adson forceps", "Curved hemostat"], "answer": 1}, {"num": 10, "q": "Which working end of the No. 9 Molt periosteal elevator is primarily used to continue elevation of the periosteum from bone?", "options": ["Sharp, pointed end", "Broad, rounded end", "Serrated end", "Hooked end"], "answer": 1}, {"num": 11, "q": "Which action best describes the push stroke used with a periosteal elevator?", "options": ["A twisting motion used to sever the periodontal ligament", "A pulling motion that removes bone from the surgical field", "Sliding the instrument beneath periosteum to separate it from underlying bone", "Rotating the instrument against the cortical plate to fracture bone"], "answer": 2}, {"num": 12, "q": "Which statement regarding the pointed end of a No. 9 Molt periosteal elevator is most accurate?", "options": ["It is used primarily for smoothing sharp bone", "It can elevate the dental papilla and initiate flap reflection", "It is designed to retrieve fractured root tips", "It is used primarily to grasp and stabilize sutures"], "answer": 1}, {"num": 13, "q": "Which pair represents the two most popular cheek retractors described in the lecture?", "options": ["Seldin and Henahan", "Minnesota and Austin", "Weider and Molt", "Adson and Minnesota"], "answer": 1}, {"num": 14, "q": "Once a mucoperiosteal flap has been reflected, how should a Minnesota or Austin retractor generally be positioned?", "options": ["Against the teeth to retract the tongue", "Against the bone to retract the reflected flap", "Within the periodontal ligament space", "Directly over the surgical incision"], "answer": 1}, {"num": 15, "q": "Which instrument is described as broad and heart-shaped, with serrations on one side to firmly engage the tongue?", "options": ["Austin retractor", "Weider tongue retractor", "Minnesota retractor", "Seldin retractor"], "answer": 1}, {"num": 16, "q": "Improperly positioning the Weider tongue retractor too far posteriorly can primarily result in:", "options": ["Damage to the lingual nerve", "Gagging and displacement of the tongue toward the oropharynx", "Fracture of the mandibular cortex", "Excessive bleeding from the tongue"], "answer": 1}, {"num": 17, "q": "Which instrument is designed to gently grasp and stabilize soft tissue for incision, hemostasis, or suture placement?", "options": ["Adson forceps", "Rongeur", "Bone file", "Cryer elevator"], "answer": 0}, {"num": 18, "q": "Why should excessive pressure be avoided when using Adson tissue forceps?", "options": ["They can rapidly become dull", "They may crush the tissue", "They can fracture the tooth", "They may cause excessive bone removal"], "answer": 1}, {"num": 19, "q": "Compared with Adson forceps, Stillies forceps are particularly useful because they:", "options": ["Have a sharper tip for cutting tissue", "Are longer and facilitate tissue handling in the posterior mouth", "Have a cross-hatched surface for grasping needles", "Are specifically designed to grasp teeth"], "answer": 1}, {"num": 20, "q": "Which instrument is best suited for picking up a small tooth fragment, amalgam fragment, or piece of calculus from the operative field?", "options": ["Allis tissue forceps", "College pliers", "Needle holder", "Periosteal elevator"], "answer": 1}, {"num": 21, "q": "A surgeon needs to grasp tissue that will subsequently be excised and requires firm traction during dissection. Which instrument is most appropriate?", "options": ["Adson forceps", "College pliers", "Allis tissue forceps", "Stillies forceps"], "answer": 2}, {"num": 22, "q": "Why should Allis tissue forceps generally not be used on tissue that will remain in the patient?", "options": ["They are too delicate to maintain tissue control", "They cause a relatively large amount of tissue crushing", "They cannot be locked in position", "Their beaks are too narrow to grasp soft tissue"], "answer": 1}, {"num": 23, "q": "For most dentoalveolar surgical bleeding, the lecture indicates that the initial method of hemostasis is generally:", "options": ["Electrocautery", "A hemostat", "Direct pressure", "A tissue clamp"], "answer": 2}, {"num": 24, "q": "Which characteristic of the curved hemostat allows it to remain clamped onto a vessel while the surgeon releases the instrument?", "options": ["Cross-hatched beaks", "Locking handle", "Spring-loaded blades", "Serrated handles"], "answer": 1}, {"num": 25, "q": "Which of the following is an appropriate use of a curved hemostat in oral surgery?", "options": ["Placing sutures", "Cutting cortical bone", "Removing small root fragments or granulation tissue", "Making full-thickness mucoperiosteal incisions"], "answer": 2}, {"num": 26, "q": "Which statement regarding rongeurs is correct?", "options": ["They are primarily designed for extraction of intact teeth", "They remove bone by squeezing sharp blades together", "They should be used to grasp and deliver extracted teeth", "They are designed to make a single large bite whenever possible"], "answer": 1}, {"num": 27, "q": "Why should rongeurs generally be used with multiple smaller bites rather than one large bite?", "options": ["The instrument is designed primarily for soft tissue", "Multiple smaller bites reduce the risk of damaging the delicate instrument", "Large bites prevent the rebound mechanism from functioning", "Smaller bites are required because rongeurs cannot cut cortical bone"], "answer": 1}, {"num": 28, "q": "Which rongeur design is identified as the most commonly used for oral surgery procedures?", "options": ["Side-cutting only", "End-cutting only", "Side- and end-cutting", "Circular-cutting"], "answer": 2}, {"num": 29, "q": "Which burr is specifically identified as useful when large amounts of bone must be removed during tori reduction?", "options": ["No. 15 scalpel blade", "No. 8 round burr", "No. 34S elevator", "No. 65 forceps"], "answer": 1}, {"num": 30, "q": "What feature of a surgical handpiece helps prevent air from being expelled forward into the operative field?", "options": ["High-speed exhaust", "Rear exhaust", "Side-cutting exhaust", "Internal irrigation only"], "answer": 1}, {"num": 31, "q": "Why can the use of a conventional restorative high-speed handpiece during oral surgery be problematic?", "options": ["It cannot rotate a carbide bur", "Forward-expressed air can contribute to subcutaneous emphysema", "It cannot remove cortical bone", "It produces insufficient torque for tooth sectioning"], "answer": 1}, {"num": 32, "q": "Which statement best describes the role of a bone file?", "options": ["It is intended for rapid removal of large quantities of bone", "It is primarily used to smooth small, sharp bony edges or spicules", "It is used to remove soft tissue from bony defects", "It is used primarily to section teeth"], "answer": 1}, {"num": 33, "q": "In which direction should the bone file be moved to effectively remove bone?", "options": ["Push stroke", "Pull stroke", "Circular stroke", "Reciprocal push-pull stroke"], "answer": 1}, {"num": 34, "q": "Why should the bone file not be used with a pushing motion against bone?", "options": ["The teeth of the file are designed to cut only soft tissue", "Pushing burnishes and crushes the bone", "Pushing causes the file to become magnetized", "The file can only function when pulled toward the operator"], "answer": 1}, {"num": 35, "q": "What is the principal use of an oral surgery curette?", "options": ["Removing large sections of cortical bone", "Removing soft tissue from bony defects", "Cutting sutures", "Stabilizing tissue during suturing"], "answer": 1}, {"num": 36, "q": "Which lesion or material is particularly appropriate for removal with an oral surgery curette?", "options": ["Large intact molar crowns", "Granulomas or small cysts associated with periapical lesions", "Large cortical plates", "Intact periodontal ligaments surrounding a tooth"], "answer": 1}, {"num": 37, "q": "Which characteristic most clearly distinguishes a dental needle holder from a hemostat?", "options": ["The needle holder has longer, thinner beaks", "The needle holder has shorter, stronger, cross-hatched beaks", "The needle holder lacks a locking mechanism", "The needle holder has parallel grooves designed specifically for needles"], "answer": 1}, {"num": 38, "q": "Which needle-holder size is identified as the most commonly used for dental procedures?", "options": ["3-inch", "5-inch", "7-inch", "10-inch"], "answer": 2}, {"num": 39, "q": "When holding a needle holder, which fingers are placed through the rings?", "options": ["Index and middle fingers", "Thumb and index fingers", "Thumb and ring finger", "Middle and ring fingers"], "answer": 2}, {"num": 40, "q": "At approximately what location should the needle be grasped with the needle holder?", "options": ["One-third of the distance from the tip", "Halfway between the tip and base", "Two-thirds of the distance between the tip and base", "Immediately adjacent to the needle tip"], "answer": 2}, {"num": 41, "q": "Which type of needle is described as tapered and non-cutting?", "options": ["Triangular cutting needle", "Tapered needle", "Pennant needle", "Reverse-cutting needle"], "answer": 1}, {"num": 42, "q": "Why are cutting needles particularly useful for oral mucosal suturing?", "options": ["They are completely blunt and prevent tissue penetration", "Their cutting portion allows easier passage through mucoperiosteum", "They are designed specifically to cut sutures after placement", "They eliminate the need for a needle holder"], "answer": 1}, {"num": 43, "q": "Which suture size is identified as the most commonly used for suturing oral mucosa?", "options": ["1-0", "2-0", "3-0", "7-0"], "answer": 2}, {"num": 44, "q": "Which statement correctly describes suture sizing?", "options": ["More zeros indicate a larger diameter", "More zeros indicate a smaller diameter", "All zero-designated sutures have the same diameter", "Suture size is determined primarily by resorbability"], "answer": 1}, {"num": 45, "q": "Which suture material is identified as the most common non-resorbable suture used in OMFS?", "options": ["Nylon", "Polypropylene", "Silk", "Stainless steel"], "answer": 2}, {"num": 46, "q": "Which characteristic is associated with polyfilament sutures compared with monofilament sutures?", "options": ["They are more difficult to handle and tie", "They rarely come untied and have softer cut ends", "They do not wick oral fluids", "Their cut ends are stiffer and more irritating"], "answer": 1}, {"num": 47, "q": "Which scissors are identified as the most commonly used suture scissors for oral surgery?", "options": ["Iris scissors", "Metzenbaum scissors", "Dean scissors", "Mayo scissors"], "answer": 2}, {"num": 48, "q": "Which instrument is specifically designed for cutting and undermining soft tissue rather than cutting sutures?", "options": ["Dean scissors", "Metzenbaum scissors", "Suture scissors", "College pliers"], "answer": 1}, {"num": 49, "q": "A surgeon is removing a mandibular molar and wants to minimize stress transmitted to the temporomandibular joint during the procedure. Which approach is most consistent with the lecture?", "options": ["Use a Molt mouth prop to force the mouth into maximal opening", "Support the mandible and use a bite block to maintain the desired position", "Place the tongue retractor posteriorly to stabilize the mandible", "Avoid any device that allows the patient to rest the teeth"], "answer": 1}, {"num": 50, "q": "A mandibular first molar has fractured, leaving the distal root in the socket while the mesial root was removed with the crown. The surgeon has an empty adjacent socket available. Which instrument and technique described in the lecture would be most appropriate for removing the remaining distal root?", "options": ["No. 301 straight elevator with a direct pulling motion", "Cryer elevator placed in the socket and rotated using a wheel-and-axle motion", "Root-tip pick used as a wheel-and-axle lever against the buccal plate", "No. 150 forceps applied directly to the remaining root"], "answer": 1}]}, {"id": "hp", "title": "History & Physical", "questions": [{"num": 1, "q": "Which component of the history and physical is primarily intended to document why the patient is presenting for care?", "options": ["HPI", "Chief complaint", "Assessment", "Review of systems"], "answer": 1}, {"num": 2, "q": "For a first visit or emergency visit, how should the chief complaint generally be documented?", "options": ["As a diagnosis formulated by the clinician", "As a summary of the patient's medical history", "In the patient's own words, using a quotation", "As a description of the planned treatment"], "answer": 2}, {"num": 3, "q": "Which of the following is NOT one of the elements included in OLD CARTS for the history of present illness?", "options": ["Location", "Duration", "Treatments", "Medical allergies"], "answer": 3}, {"num": 4, "q": "A patient presents for the final impression for a denture. Which documentation most appropriately represents the chief complaint for an established patient?", "options": ["\"I want all my teeth out and a denture so I can eat.\"", "Presents for a denture , final impression.", "Patient has complete edentulism requiring prosthetic rehabilitation.", "History of multiple extractions and denture treatment."], "answer": 1}, {"num": 5, "q": "The lecture emphasizes a relationship between a patient's listed medical conditions and medications. Which principle best describes this relationship?", "options": ["Every medication should correspond to an surgical history", "Every medical condition should correspond to an allergy", "If a drug is listed, there should generally be a corresponding condition", "Medication lists are independent of the past medical history"], "answer": 2}, {"num": 6, "q": "Which statement regarding ICD-10-CM is most consistent with the lecture?", "options": ["It is primarily used to classify surgical procedures for billing", "It is a standardized system used to code and classify medical conditions", "It is exclusively used to document medications", "It is used only for radiographic findings"], "answer": 1}, {"num": 7, "q": "Which of the following represents the most complete documentation of smoking history according to the lecture?", "options": ["Current smoker", "Smokes cigarettes occasionally", "Tobacco type, amount in packs per day, and duration in years", "Tobacco use with estimated lifetime exposure"], "answer": 2}, {"num": 8, "q": "A patient reports smoking 1.5 packs of cigarettes per day for 20 years. Based on the formula presented, what is the patient's pack-year history?", "options": ["21 pack-years", "25 pack-years", "30 pack-years by", "35 pack-years"], "answer": 2}, {"num": 9, "q": "Which item is specifically identified as an important component of the family history?", "options": ["Previous dental restorations", "History of bleeding issues", "Current medication adherence", "Frequency of alcohol consumption"], "answer": 1}, {"num": 10, "q": "Which combination of agents is specifically associated in the lecture with triggering malignant hyperthermia?", "options": ["Propofol and midazolam", "Sevoflurane and succinylcholine", "Nitrous oxide and lidocaine", "Methylene blue and dantrolene"], "answer": 1}, {"num": 11, "q": "Which finding is most characteristic of malignant hyperthermia as described in the lecture?", "options": ["Gradual hypothermia with bradycardia", "Rapid temperature rise with severe muscle rigidity", "Isolated hypotension without metabolic changes", "Progressive cyanosis without cardiovascular changes"], "answer": 1}, {"num": 12, "q": "What is identified as the critical immediate treatment for malignant hyperthermia?", "options": ["Methylene blue", "Succinylcholine", "Dantrolene", "Sevoflurane"], "answer": 2}, {"num": 13, "q": "In hereditary methemoglobinemia, methemoglobin differs from normal hemoglobin because it:", "options": ["Cannot bind oxygen at all", "Carries oxygen but does not release it effectively to tissues", "Releases oxygen excessively to peripheral tissues", "Prevents oxygen from entering the lungs"], "answer": 1}, {"num": 14, "q": "Which description of the blood in methemoglobinemia is specifically noted in the lecture?", "options": ["Bright red", "Dark green", "Chocolate-like", "Milky white"], "answer": 2}, {"num": 15, "q": "Which treatment is identified for methemoglobinemia, and what is its described mechanism?", "options": ["Dantrolene; directly relaxes skeletal muscle", "Methylene blue; acts as a cofactor for NADPH methemoglobin reductase", "Succinylcholine; converts methemoglobin to hemoglobin", "Sevoflurane; restores oxygen delivery"], "answer": 1}, {"num": 16, "q": "The primary purpose of the review of systems is to:", "options": ["Replace the HPI when the diagnosis is uncertain", "Inventory specific body systems and identify symptoms the patient may have overlooked", "Establish the patient's ASA classification independently", "Determine the appropriate radiographic examination"], "answer": 1}, {"num": 17, "q": "Which documentation is specifically presented as an acceptable abbreviated conclusion to a review of systems?", "options": ["\"All systems normal.\"", "\"No relevant symptoms.\"", "\"As described in the HPI. Otherwise, all remaining systems reviewed and negative.\"", "\"HPI and PMH reviewed without concern.\""], "answer": 2}, {"num": 18, "q": "According to the lecture, which blood pressure is classified as a hypertensive emergency?", "options": ["139/89 mmHg", "140/90 mmHg", "180/100 mmHg", "Greater than 220/110 mmHg"], "answer": 3}, {"num": 19, "q": "Which respiratory rate falls within the normal range presented in the lecture?", "options": ["6–10 breaths/minute", "8–12 breaths/minute", "12–20 breaths/minute", "20–28 breaths/minute"], "answer": 2}, {"num": 20, "q": "Which oxygen saturation range is listed as normal in the lecture?", "options": ["85–90%", "90–94%", "95–100%", "98–102%"], "answer": 2}, {"num": 21, "q": "A patient's temperature is recorded as 38.5°C. Based strictly on the values presented in the lecture, how should this be interpreted?", "options": ["Normal temperature", "Below the listed normal range", "Above the listed threshold of 38.3°C", "Consistent with hypothermia"], "answer": 2}, {"num": 22, "q": "Which finding would be most consistent with the lecture's description of a normal neurologic examination?", "options": ["AAOX2 with unilateral cranial nerve deficit", "AAOX3 with cranial nerves II–XII intact bilaterally", "AAOX3 with asymmetric deep tendon reflexes", "Awake and alert with impaired orientation to time"], "answer": 1}, {"num": 23, "q": "Which combination correctly matches the physical examination abbreviations with their meanings?", "options": ["EOMI — External Otologic Motion Intact", "PERRLA — Pupils Equal, Round, Reactive to Light and Accommodation", "MIO — Maximum Internal Occlusal pressure", "FROM — Facial Range of Motion"], "answer": 1}, {"num": 24, "q": "Which of the following is included in the HEENT examination described in the lecture?", "options": ["Uvula deviated laterally", "MIO greater than 35 mm", "Bilateral lymphadenopathy", "Nasal obstruction as the expected normal finding"], "answer": 1}, {"num": 25, "q": "Which finding would be documented as normal under the cardiovascular portion of the physical examination?", "options": ["Irregular rhythm with no murmurs", "RRR with no murmurs, rubs, or gallops", "Tachycardia with bilateral crackles", "Bradycardia with a systolic murmur"], "answer": 1}, {"num": 26, "q": "Which combination correctly describes the pulmonary examination findings listed in the lecture?", "options": ["CTAB with no wheezes, crackles, or rales", "RRR with no wheezes, crackles, or rales", "CTAB with bilateral wheezes expected", "Clear percussion with persistent shortness of breath"], "answer": 0}, {"num": 27, "q": "In the gastrointestinal examination, what does S/NT/ND indicate?", "options": ["Soft, non-tender, non-distended", "Symmetric, normal tone, no deformity", "Soft, normal tympany, no diarrhea", "Stable, non-toxic, neurologically intact"], "answer": 0}, {"num": 28, "q": "Which of the following is included in the extremity/musculoskeletal examination?", "options": ["Bilateral upper and lower extremity range of motion and pulses", "Cranial nerve testing and pupillary response", "Tympanic membrane examination", "Bowel sounds and abdominal percussion"], "answer": 0}, {"num": 29, "q": "Which imaging modality is specifically listed among the possible radiographic studies?", "options": ["PET scan", "Panoramic radiograph", "Nuclear bone scan", "Ultrasound elastography"], "answer": 1}, {"num": 30, "q": "Which statement best describes the purpose of the assessment portion of the H&P?", "options": ["It simply restates the chief complaint", "It synthesizes the medical history, physical examination, and testing to formulate a diagnosis", "It documents only laboratory abnormalities", "It serves primarily as a list of medications"], "answer": 1}, {"num": 31, "q": "How many diagnoses are recommended for the differential diagnosis list in the lecture?", "options": ["One", "Two", "Three", "Five"], "answer": 2}, {"num": 32, "q": "Which of the following is an appropriate purpose of the assessment?", "options": ["Eliminate the need for follow-up", "Guide creation of the treatment plan and recommendations", "Replace the physical examination", "Determine the patient's family history"], "answer": 1}, {"num": 33, "q": "When making a referral, the lecture emphasizes that the clinician should first determine whether they are asking for:", "options": ["A diagnosis or a medication list", "An assessment/opinion or treatment", "Laboratory testing or radiography", "An ASA classification or functional capacity"], "answer": 1}, {"num": 34, "q": "Which referral request is the most specific example given in the lecture?", "options": ["Please evaluate the patient.", "Please assess the mouth.", "Please evaluate whether orthognathic surgery is indicated.", "Please provide an opinion regarding overall health."], "answer": 2}, {"num": 35, "q": "What is the primary purpose of a preoperative evaluation for non-cardiac surgery according to the lecture?", "options": ["To \"clear\" the patient for surgery", "To eliminate all perioperative risk", "To assess perioperative risk and recommend interventions to reduce that risk", "To determine whether the patient requires hospitalization"], "answer": 2}, {"num": 36, "q": "Which of the following is specifically included in perioperative risk assessment?", "options": ["Hair color and body habitus", "Clinical determinants, functional capacity, surgery-specific risk, and testing results", "Dental caries activity and periodontal classification", "Family history alone"], "answer": 1}, {"num": 37, "q": "Which statement regarding active cardiac conditions is consistent with the lecture?", "options": ["They only require evaluation before high-risk surgery", "They should be evaluated and treated regardless of the surgery", "They can be ignored if the patient has adequate functional capacity", "They are relevant only when the patient is over 70"], "answer": 1}, {"num": 38, "q": "The ASA classification system is primarily intended to:", "options": ["Independently predict the exact perioperative risk of a procedure", "Assess and communicate a patient's pre-anesthesia medical comorbidities", "Determine whether a procedure should be performed under general anesthesia", "Replace evaluation of surgical risk"], "answer": 1}, {"num": 39, "q": "Which factor is specifically identified as something that should be considered in addition to ASA classification?", "options": ["Tooth number", "Type of surgery", "Chief complaint wording", "Family size"], "answer": 1}, {"num": 40, "q": "Which information is required to use the preoperative risk assessment algorithm described in the lecture?", "options": ["Patient's functional status, clinical predictors, nature of surgery, and previous cardiac evaluations/procedures", "Only the patient's ASA classification and age", "Only an ECG and chest radiograph", "Chief complaint, HPI, and review of systems only"], "answer": 0}, {"num": 41, "q": "A 58-year-old patient is being evaluated before a non-cardiac surgical procedure. During the interview, the patient states that they can climb a flight of stairs, walk up a hill, and perform heavy housework without significant difficulty. Which conclusion is most consistent with the lecture?", "options": ["The patient demonstrates functional capacity below 2 METS", "The patient demonstrates functional capacity of approximately 4 METS", "The patient demonstrates functional capacity greater than 10 METS", "The patient's functional capacity cannot be assessed by patient interview"], "answer": 1}, {"num": 42, "q": "A 72-year-old patient is being evaluated before non-cardiac surgery. The patient has diabetes mellitus and a history of angina. Which of the following correctly identifies the Eagle criteria risk factors present in this patient?", "options": ["Age >70, diabetes mellitus, and angina", "Age >65, hypertension, and diabetes mellitus", "Age >70, prior stroke, and compensated CHF", "Diabetes mellitus, renal insufficiency, and abnormal EKG"], "answer": 0}, {"num": 43, "q": "A patient undergoing preoperative evaluation has a history of a myocardial infarction within the past 20 days. Which risk category does this finding fall under according to the clinical predictors presented?", "options": ["Minor clinical predictor", "Intermediate clinical predictor", "High-risk clinical predictor", "Surgical-specific risk factor only"], "answer": 2}, {"num": 44, "q": "A patient reports mild class I angina, compensated congestive heart failure, and diabetes mellitus during the preoperative history. Which category best describes these findings in the lecture's clinical predictor system?", "options": ["High-risk predictors", "Intermediate predictors", "Minor predictors", "Non-cardiac predictors"], "answer": 1}, {"num": 45, "q": "A 76-year-old patient presents for preoperative evaluation. The ECG shows LVH and ST-T changes, but there is no evidence presented of an acute infarction. How are these findings categorized in the lecture?", "options": ["High-risk predictors", "Intermediate predictors", "Minor predictors", "Eagle criteria exclusions"], "answer": 2}, {"num": 46, "q": "A patient is scheduled for a procedure and reports that they become short of breath walking short distances and cannot climb a flight of stairs. Based on the lecture, which interpretation is most appropriate?", "options": ["The patient demonstrates poor functional capacity, which is associated with increased cardiac complications", "The patient demonstrates at least 4 METS because walking is possible", "Functional capacity is irrelevant if the patient has no history of MI", "Poor functional capacity is considered a high-risk surgical procedure"], "answer": 0}, {"num": 47, "q": "A patient has three Eagle criteria risk factors: age greater than 70, diabetes mellitus, and a history of congestive heart failure. What risk category does the lecture associate with three or more Eagle criteria?", "options": ["Low risk, generally requiring no additional consideration", "Moderate-to-intermediate risk, with stress testing always required", "High risk for cardiac complications, requiring careful optimization or further evaluation", "Low surgical risk because the procedure is non-cardiac"], "answer": 2}, {"num": 48, "q": "A patient is scheduled for dental treatment. In the lecture's classification of risk inherent to surgery, dental procedures are categorized as:", "options": ["High risk, greater than 5% risk of an event", "Intermediate risk, 1–5% risk of an event", "Low risk, less than 1% risk of an event", "Risk cannot be classified without an ASA score"], "answer": 2}, {"num": 49, "q": "A patient is being considered for a major non-cardiac procedure involving prolonged surgery with substantial fluid shifts and potential blood loss. Based on the lecture's surgery-specific risk categories, how should the procedure be classified?", "options": ["Low risk", "Intermediate risk", "High risk", "Minor clinical risk"], "answer": 2}, {"num": 50, "q": "A patient has no recent revascularization within five years and has not had a favorable cardiac evaluation within two years. There have also been no intervening changes in signs or symptoms. Which situation from the lecture would independently prompt consideration of preoperative cardiac assessment?", "options": ["The patient has a normal respiratory rate", "The patient has a major clinical predictor", "The patient is undergoing a dental procedure", "The patient has an MIO greater than 35 mm"], "answer": 1}]}];
+
+    // Flatten questions with unique UID
+    const ALL_QUESTIONS = [];
+    EXAM_DATA.forEach(topic => {
+      topic.questions.forEach(q => {
+        ALL_QUESTIONS.push({
+          uid: `${topic.id}_${q.num}`,
+          topicId: topic.id,
+          topicTitle: topic.title,
+          num: q.num,
+          q: q.q,
+          options: q.options,
+          answer: q.answer
+        });
+      });
+    });
+
+    const STORAGE_KEY = "omfs5501_qbank_state_v1";
+
+    let state = {
+      answers: {},   // uid -> selected original option index (0..3)
+      flagged: {},   // uid -> true
+      settings: {
+        instant: true,
+        shuffleQ: false,
+        shuffleOpt: false
+      }
+    };
+
+    let session = {
+      title: "",
+      topicId: null,
+      items: [],     // array of { question, optionOrder: [0,1,2,3] }
+      currentIndex: 0,
+      submitted: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.answers) state.answers = parsed.answers;
+          if (parsed.flagged) state.flagged = parsed.flagged;
+          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+        }
+      } catch (e) {}
+      document.getElementById("opt-instant").checked = state.settings.instant;
+      document.getElementById("opt-shuffle-q").checked = state.settings.shuffleQ;
+      document.getElementById("opt-shuffle-opt").checked = state.settings.shuffleOpt;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      state.settings.instant = document.getElementById("opt-instant").checked;
+      state.settings.shuffleQ = document.getElementById("opt-shuffle-q").checked;
+      state.settings.shuffleOpt = document.getElementById("opt-shuffle-opt").checked;
+      saveState();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderHome() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let totalMissed = 0;
+      let totalFlagged = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+      ALL_QUESTIONS.forEach(q => {
+        if (state.answers[q.uid] !== undefined) {
+          totalAnswered++;
+          if (state.answers[q.uid] === q.answer) totalCorrect++;
+          else totalMissed++;
+        }
+      });
+
+      document.getElementById("stat-answered").textContent = `${totalAnswered} / ${ALL_QUESTIONS.length}`;
+      document.getElementById("stat-completion").textContent = `${Math.round((totalAnswered / ALL_QUESTIONS.length) * 100)}% completed`;
+      document.getElementById("stat-accuracy").textContent = totalAnswered > 0 ? `${Math.round((totalCorrect / totalAnswered) * 100)}%` : "—";
+      document.getElementById("stat-correct-count").textContent = `${totalCorrect} correct answers`;
+      document.getElementById("stat-missed").textContent = totalMissed;
+      document.getElementById("stat-flagged").textContent = totalFlagged;
+
+      const btnMissed = document.getElementById("btn-review-missed");
+      btnMissed.textContent = `Review Missed (${totalMissed})`;
+      btnMissed.disabled = totalMissed === 0;
+
+      const btnFlagged = document.getElementById("btn-review-flagged");
+      btnFlagged.textContent = `Review Flagged (${totalFlagged})`;
+      btnFlagged.disabled = totalFlagged === 0;
+
+      const grid = document.getElementById("topic-grid");
+      grid.innerHTML = "";
+
+      EXAM_DATA.forEach((topic, idx) => {
+        let answered = 0;
+        let correct = 0;
+        topic.questions.forEach(q => {
+          const uid = `${topic.id}_${q.num}`;
+          if (state.answers[uid] !== undefined) {
+            answered++;
+            if (state.answers[uid] === q.answer) correct++;
+          }
+        });
+        const pct = Math.round((answered / topic.questions.length) * 100);
+        const accText = answered > 0 ? ` · ${Math.round((correct / answered) * 100)}% accuracy` : "";
+
+        const card = document.createElement("div");
+        card.className = "topic-card";
+        card.innerHTML = `
+          <div>
+            <span class="topic-tag">Module ${idx + 1} · ${topic.questions.length} Qs</span>
+            <h3>${topic.title}</h3>
+            <div class="topic-meta">${answered} / ${topic.questions.length} answered${accText}</div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+          <div class="topic-actions">
+            <button class="btn btn-primary" onclick="startTopic('${topic.id}')">${answered > 0 && answered < topic.questions.length ? 'Continue' : 'Start Exam'}</button>
+            ${answered > 0 ? `<button class="btn" onclick="resetTopicById('${topic.id}')">Reset</button>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function buildSession(title, topicId, questionList) {
+      let list = [...questionList];
+      if (state.settings.shuffleQ) {
+        list = shuffleArray(list);
+      }
+      session = {
+        title,
+        topicId,
+        items: list.map(q => ({
+          question: q,
+          optionOrder: state.settings.shuffleOpt ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3]
+        })),
+        currentIndex: 0,
+        submitted: false
+      };
+
+      // Jump to first unanswered question if continuing a topic
+      if (topicId && !state.settings.shuffleQ) {
+        const firstUnanswered = session.items.findIndex(it => state.answers[it.question.uid] === undefined);
+        if (firstUnanswered !== -1) {
+          session.currentIndex = firstUnanswered;
+        }
+      }
+
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function startTopic(topicId) {
+      const topic = EXAM_DATA.find(t => t.id === topicId);
+      if (!topic) return;
+      const qs = ALL_QUESTIONS.filter(q => q.topicId === topicId);
+      buildSession(topic.title, topicId, qs);
+    }
+
+    function startCustomSession(mode) {
+      if (mode === "all") {
+        buildSession("All Modules Combined", null, ALL_QUESTIONS);
+      } else if (mode === "missed") {
+        const missed = ALL_QUESTIONS.filter(q => state.answers[q.uid] !== undefined && state.answers[q.uid] !== q.answer);
+        if (missed.length === 0) return;
+        buildSession("Missed Questions Review", null, missed);
+      } else if (mode === "flagged") {
+        const flagged = ALL_QUESTIONS.filter(q => state.flagged[q.uid]);
+        if (flagged.length === 0) return;
+        buildSession("Flagged Questions Review", null, flagged);
+      }
+    }
+
+    function showView(viewName) {
+      document.getElementById("view-home").classList.toggle("hidden", viewName !== "home");
+      document.getElementById("view-quiz").classList.toggle("hidden", viewName !== "quiz");
+      document.getElementById("view-summary").classList.toggle("hidden", viewName !== "summary");
+      document.getElementById("btn-home").classList.toggle("hidden", viewName === "home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      renderHome();
+      showView("home");
+    }
+
+    function renderQuestion() {
+      const item = session.items[session.currentIndex];
+      const q = item.question;
+      const userAns = state.answers[q.uid];
+      const isAnswered = userAns !== undefined;
+      const revealAnswer = session.submitted || (state.settings.instant && isAnswered);
+
+      document.getElementById("quiz-topic-label").textContent = session.title;
+      document.getElementById("quiz-counter").textContent = `Question ${session.currentIndex + 1} of ${session.items.length}`;
+      document.getElementById("question-source-info").textContent = `${q.topicTitle} · Q#${q.num}`;
+
+      // Live score in current session
+      let sAnswered = 0, sCorrect = 0;
+      session.items.forEach(it => {
+        const ans = state.answers[it.question.uid];
+        if (ans !== undefined) {
+          sAnswered++;
+          if (ans === it.question.answer) sCorrect++;
+        }
+      });
+      const scoreEl = document.getElementById("quiz-live-score");
+      if (state.settings.instant || session.submitted) {
+        scoreEl.textContent = `Score: ${sCorrect} / ${sAnswered} (${sAnswered ? Math.round((sCorrect / sAnswered) * 100) : 0}%)`;
+      } else {
+        scoreEl.textContent = `Answered: ${sAnswered} / ${session.items.length}`;
+      }
+
+      const pct = Math.round(((session.currentIndex + 1) / session.items.length) * 100);
+      document.getElementById("quiz-progress-fill").style.width = `${pct}%`;
+
+      // Flag button
+      const flagBtn = document.getElementById("btn-flag");
+      const isFlagged = !!state.flagged[q.uid];
+      flagBtn.classList.toggle("active", isFlagged);
+      flagBtn.textContent = isFlagged ? "★ Flagged" : "☆ Flag Question";
+
+      document.getElementById("question-text").textContent = q.q;
+
+      const letters = ["A", "B", "C", "D"];
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      item.optionOrder.forEach((origIdx, displayIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (revealAnswer) {
+          btn.classList.add("locked");
+          if (origIdx === q.answer) {
+            btn.classList.add("correct");
+          } else if (origIdx === userAns) {
+            btn.classList.add("wrong");
+          }
+        } else if (origIdx === userAns) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="option-letter">${letters[displayIdx]}</span>
+          <span>${q.options[origIdx]}</span>
+        `;
+
+        btn.onclick = () => selectOption(origIdx);
+        optionsList.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedback-banner");
+      if (revealAnswer && isAnswered) {
+        fb.classList.remove("hidden", "correct", "wrong");
+        const correctDisplayIdx = item.optionOrder.indexOf(q.answer);
+        if (userAns === q.answer) {
+          fb.classList.add("correct");
+          fb.textContent = `✓ Correct! (${letters[correctDisplayIdx]})`;
+        } else {
+          fb.classList.add("wrong");
+          fb.textContent = `✗ Incorrect — Correct answer is ${letters[correctDisplayIdx]}. ${q.options[q.answer]}`;
+        }
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = session.currentIndex === 0;
+      document.getElementById("btn-next").textContent = session.currentIndex === session.items.length - 1 ? "Finish Exam →" : "Next →";
+
+      renderNavigator();
+    }
+
+    function selectOption(origIdx) {
+      const item = session.items[session.currentIndex];
+      const q = item.question;
+      const alreadyAnswered = state.answers[q.uid] !== undefined;
+
+      // In instant feedback mode, lock once answered
+      if ((state.settings.instant && alreadyAnswered) || session.submitted) {
+        return;
+      }
+
+      state.answers[q.uid] = origIdx;
+      saveState();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.items.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    function toggleFlagCurrent() {
+      const q = session.items[session.currentIndex].question;
+      if (state.flagged[q.uid]) {
+        delete state.flagged[q.uid];
+      } else {
+        state.flagged[q.uid] = true;
+      }
+      saveState();
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById("q-grid");
+      grid.innerHTML = "";
+      session.items.forEach((it, idx) => {
+        const q = it.question;
+        const ans = state.answers[q.uid];
+        const btn = document.createElement("button");
+        btn.className = "q-num-btn";
+        btn.textContent = idx + 1;
+        if (idx === session.currentIndex) btn.classList.add("current");
+        if (state.flagged[q.uid]) btn.classList.add("flagged");
+
+        if (ans !== undefined) {
+          if (state.settings.instant || session.submitted) {
+            btn.classList.add(ans === q.answer ? "answered-correct" : "answered-wrong");
+          } else {
+            btn.classList.add("answered-neutral");
+          }
+        }
+
+        btn.onclick = () => {
+          session.currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function finishSession() {
+      session.submitted = true;
+      let correct = 0;
+      let missedCount = 0;
+      session.items.forEach(it => {
+        const ans = state.answers[it.question.uid];
+        if (ans === it.question.answer) correct++;
+        else missedCount++;
+      });
+
+      const pct = Math.round((correct / session.items.length) * 100);
+      document.getElementById("summary-title").textContent = session.title;
+      document.getElementById("summary-score").textContent = `${correct} / ${session.items.length} (${pct}%)`;
+      document.getElementById("summary-subtitle").textContent = `${correct} correct · ${missedCount} incorrect or unanswered`;
+
+      const retryBtn = document.getElementById("btn-retry-missed-session");
+      retryBtn.disabled = missedCount === 0;
+      retryBtn.textContent = `Practice Missed From This Set (${missedCount})`;
+
+      renderSummaryList("all");
+      showView("summary");
+    }
+
+    function renderSummaryList(filter) {
+      const listEl = document.getElementById("summary-list");
+      listEl.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      session.items.forEach((it, idx) => {
+        const q = it.question;
+        const ans = state.answers[q.uid];
+        const isCorrect = ans === q.answer;
+        if (filter === "wrong" && isCorrect) return;
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+        const userText = ans !== undefined ? `${letters[ans]}. ${q.options[ans]}` : "Unanswered";
+        const corrText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+        div.innerHTML = `
+          <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">
+            #${idx + 1} · ${q.topicTitle} (Q${q.num})
+          </div>
+          <div style="font-weight:700;margin-bottom:10px;">${q.q}</div>
+          <div style="font-size:0.9rem;margin-bottom:4px;color:${isCorrect ? 'var(--correct-text)' : 'var(--wrong-text)'};">
+            <strong>Your answer:</strong> ${userText}
+          </div>
+          ${!isCorrect ? `<div style="font-size:0.9rem;color:var(--correct-text);"><strong>Correct answer:</strong> ${corrText}</div>` : ''}
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function retryMissedInSession() {
+      const missed = session.items
+        .map(it => it.question)
+        .filter(q => state.answers[q.uid] !== q.answer);
+      if (missed.length === 0) return;
+      buildSession(`${session.title} — Missed`, null, missed);
+    }
+
+    function returnToQuiz() {
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function resetCurrentTopic() {
+      if (!confirm("Clear your recorded answers for the questions in this session?")) return;
+      session.items.forEach(it => {
+        delete state.answers[it.question.uid];
+      });
+      session.submitted = false;
+      session.currentIndex = 0;
+      saveState();
+      renderQuestion();
+    }
+
+    function resetTopicById(topicId) {
+      if (!confirm("Reset progress for this module?")) return;
+      ALL_QUESTIONS.forEach(q => {
+        if (q.topicId === topicId) delete state.answers[q.uid];
+      });
+      saveState();
+      renderHome();
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Reset all 300 question answers and flags?")) return;
+      state.answers = {};
+      state.flagged = {};
+      saveState();
+      if (!document.getElementById("view-home").classList.contains("hidden")) {
+        renderHome();
+      } else {
+        goHome();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("view-quiz").classList.contains("hidden")) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+      const key = e.key.toLowerCase();
+      const item = session.items[session.currentIndex];
+      if (!item) return;
+
+      if (["1", "2", "3", "4"].includes(key)) {
+        const idx = parseInt(key, 10) - 1;
+        if (item.optionOrder[idx] !== undefined) selectOption(item.optionOrder[idx]);
+      } else if (["a", "b", "c", "d"].includes(key)) {
+        const idx = key.charCodeAt(0) - 97;
+        if (item.optionOrder[idx] !== undefined) selectOption(item.optionOrder[idx]);
+      } else if (e.key === "ArrowLeft") {
+        prevQuestion();
+      } else if (e.key === "ArrowRight") {
+        nextQuestion();
+      } else if (key === "f") {
+        toggleFlagCurrent();
+      }
+    });
+
+    loadState();
+    renderHome();
+  </script>
+</body>
+</html>
